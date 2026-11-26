@@ -106,3 +106,12 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Decision:** Created `_headers` (supported by Netlify and Cloudflare Pages; ignored harmlessly by GitHub Pages) mirroring a tightened CSP (`connect-src 'none'; frame-src 'none'; frame-ancestors 'none'`) plus `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and 24-hour CSS/JS `Cache-Control`, omitting `netlify.toml` and HSTS until hosting and HTTPS domain are confirmed.
 - **Why:** Prepares HTTP security headers without making an unapproved hosting decision or claiming headers are active locally.
 - **Alternatives rejected:** Adding `netlify.toml` or HSTS before Netlify vs GitHub Pages is chosen.
+
+---
+
+## Phase 5 — QA & Release Preparation (2026-11-26)
+
+### D-018: Release classification ("Conditionally ready") & Netlify vs. GitHub Pages technical recommendation
+- **Decision:** Classified the portfolio as **B. Conditionally ready** rather than ready for immediate public deployment. Recommended **Netlify** as the preferred static host (while keeping the codebase 100% compatible with **GitHub Pages** and making no provider account/DNS/deployment changes).
+- **Why:** Local HTTP serving, static HTML/CSS/JS audits, Node async-close/accessibility harness tests, and `gitleaks` secret scans show zero blocking code defects, **but** four real gaps remain before public launch: (1) real-browser rendering & Lighthouse audits could not execute in this environment (no Chromium/Firefox/Chrome remote-debugging session available), (2) supplied assets (`/assets/img/richard.webp`, `/assets/Richard-Obodo-CV.pdf`, favicons) are missing, (3) 15 `TODO` markers remain in `index.html` for unconfirmed links/ownership/training details + final headliner sign-off, and (4) hosting/canonical domain choice is undecided. Netlify is recommended strictly because it enforces `_headers` HTTP security headers (`frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and post-domain HSTS), whereas GitHub Pages ignores `_headers`.
+- **Alternatives rejected:** Marking the site "Ready for release preparation approval" despite unverified browser rendering and 15 unresolved `TODO`s; selecting or deploying to a host without Richard's authorization.
