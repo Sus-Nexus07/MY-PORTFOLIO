@@ -3,11 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="Richard Pereama Obodo — Full-Stack Software Developer (backend-focused) in Lagos, Nigeria. Building reliable software systems with Go, TypeScript, JavaScript, and PostgreSQL.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:title" content="Richard Pereama Obodo — Full-Stack Software Developer">
+  <meta property="og:description" content="Backend-focused Full-Stack Software Developer in Lagos, Nigeria. Building reliable software systems with Go, PostgreSQL, TypeScript, and JavaScript.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@Ricchgold1738">
+  <meta name="twitter:title" content="Richard Pereama Obodo — Full-Stack Software Developer">
+  <meta name="twitter:description" content="Backend-focused Full-Stack Software Developer in Lagos, Nigeria. Go, PostgreSQL, TypeScript, and JavaScript.">
   <title>Richard Pereama Obodo — Full-Stack Software Developer</title>
-  <!-- TODO: Add canonical URL, og:url, and favicon assets once hosting domain and image assets are confirmed -->
+  <!-- TODO: Add canonical URL, og:url, og:image, sitemap.xml, and favicon links once hosting domain and supplied assets are confirmed -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Richard Pereama Obodo",
+    "jobTitle": "Full-Stack Software Developer",
+    "description": "Backend-focused Full-Stack Software Developer in Lagos, Nigeria building reliable software systems with Go, PostgreSQL, TypeScript, and JavaScript.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lagos",
+      "addressCountry": "NG"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Delta State College of Education, Mosogar (affiliated with Delta State University, Abraka)"
+    },
+    "sameAs": [
+      "https://github.com/Sus-Nexus07",
+      "https://www.linkedin.com/in/richard-obodo-9195723b4",
+      "https://x.com/Ricchgold1738"
+    ],
+    "knowsAbout": [
+      "Go",
+      "Python",
+      "JavaScript",
+      "PostgreSQL",
+      "SQL migrations",
+      "REST APIs",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Git",
+      "Railway"
+    ]
+  }
+  </script>
   <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -141,7 +185,7 @@
             </ul>
 
             <div class="arch-diagram">
-              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="powerwatch-arch-title">
+              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" focusable="false" aria-labelledby="powerwatch-arch-title">
                 <title id="powerwatch-arch-title">PowerWatch backend case study architecture: Go service with forecasting, timeouts, and graceful shutdown paired with replay testing, trusted-anchor validation, and PostgreSQL 16 migrations</title>
                 <rect class="arch-node arch-node--accent" x="12" y="18" width="188" height="76" rx="6"></rect>
                 <text class="arch-label" x="106" y="46" text-anchor="middle">Go Core Service</text>
@@ -213,7 +257,7 @@
             </ul>
 
             <div class="arch-diagram">
-              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="eduflow-arch-title">
+              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" focusable="false" aria-labelledby="eduflow-arch-title">
                 <title id="eduflow-arch-title">EduFlow architecture: Vanilla JS client communicates with Go API featuring multi-role auth, backed by PostgreSQL on Railway</title>
                 <rect class="arch-node" x="12" y="20" width="136" height="72" rx="6"></rect>
                 <text class="arch-label" x="80" y="50" text-anchor="middle">Browser Client</text>
@@ -287,7 +331,7 @@
             </ul>
 
             <div class="arch-diagram">
-              <svg class="arch-diagram__svg" viewBox="0 0 560 100" role="img" aria-labelledby="naijastats-arch-title">
+              <svg class="arch-diagram__svg" viewBox="0 0 560 100" role="img" focusable="false" aria-labelledby="naijastats-arch-title">
                 <title id="naijastats-arch-title">Naija Stats API architecture: HTTP client calls Go REST API CRUD endpoints backed by file-based persistence</title>
                 <rect class="arch-node" x="12" y="16" width="144" height="68" rx="6"></rect>
                 <text class="arch-label" x="84" y="46" text-anchor="middle">API Client</text>

@@ -1,0 +1,16 @@
+# HTTP security headers for static hosts that support _headers (e.g. Netlify, Cloudflare Pages).
+# Note: GitHub Pages does not serve _headers files; when deployed on GitHub Pages, only the HTML <meta> CSP applies.
+# TODO: Add Strict-Transport-Security (HSTS) header only after HTTPS deployment and hosting target are confirmed.
+
+/*
+  Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/css/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400

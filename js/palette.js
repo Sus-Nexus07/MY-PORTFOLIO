@@ -83,6 +83,7 @@ export function initCommandPalette({ themeApi, contactApi }) {
   let filtered = commands.slice();
   let activeIndex = 0;
   let lastFocused = null;
+  let restoreFocusOnClose = true;
   let itemNodes = [];
 
   trigger.hidden = false;
@@ -95,19 +96,17 @@ export function initCommandPalette({ themeApi, contactApi }) {
     });
   };
 
-  const closePalette = () => {
+  const closePalette = ({ restoreFocus = true } = {}) => {
+    restoreFocusOnClose = restoreFocus;
+    setBackgroundInert(false);
     if (dialog.open) {
       dialog.close();
     }
   };
 
   const activateCommand = (cmd) => {
-    closePalette();
-    if (cmd.action) {
-      cmd.action();
-      return;
-    }
     if (cmd.href && cmd.href.startsWith('#')) {
+      closePalette({ restoreFocus: false });
       const target = document.querySelector(cmd.href);
       if (target) {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -116,6 +115,12 @@ export function initCommandPalette({ themeApi, contactApi }) {
         }
         target.focus({ preventScroll: true });
       }
+      return;
+    }
+
+    closePalette({ restoreFocus: true });
+    if (cmd.action) {
+      cmd.action();
     }
   };
 
@@ -128,6 +133,9 @@ export function initCommandPalette({ themeApi, contactApi }) {
         node.scrollIntoView({ block: 'nearest' });
       }
     });
+    if (status && filtered[activeIndex]) {
+      status.textContent = `${filtered[activeIndex].label}, ${filtered[activeIndex].group}`;
+    }
   };
 
   const renderList = (query) => {
@@ -215,7 +223,13 @@ export function initCommandPalette({ themeApi, contactApi }) {
 
   const openPalette = () => {
     if (dialog.open) return;
-    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
+    const active = document.activeElement;
+    const hasFocusableOpener =
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      active !== document.documentElement;
+    lastFocused = hasFocusableOpener ? active : !trigger.hidden ? trigger : null;
+    restoreFocusOnClose = true;
     input.value = '';
     renderList('');
     setBackgroundInert(true);
@@ -226,12 +240,20 @@ export function initCommandPalette({ themeApi, contactApi }) {
   trigger.addEventListener('click', openPalette);
 
   if (closeBtn) {
-    closeBtn.addEventListener('click', closePalette);
+    closeBtn.addEventListener('click', () => closePalette({ restoreFocus: true }));
   }
 
   dialog.addEventListener('close', () => {
     setBackgroundInert(false);
-    if (lastFocused && typeof lastFocused.focus === 'function') {
+    const shouldRestore = restoreFocusOnClose;
+    restoreFocusOnClose = true;
+    if (
+      shouldRestore &&
+      lastFocused &&
+      lastFocused !== document.body &&
+      lastFocused !== document.documentElement &&
+      typeof lastFocused.focus === 'function'
+    ) {
       lastFocused.focus();
     }
   });

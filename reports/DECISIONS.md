@@ -87,3 +87,22 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Decision:** `js/reveal.js` only marks elements `[data-reveal="pending"]` *after* `IntersectionObserver` initializes successfully, skips elements already above/inside the viewport (`rect.top < window.innerHeight * 0.92`), reveals immediately on `focusin` for keyboard tabbing, and skips entirely when `prefers-reduced-motion: reduce` is set. Additionally, switched `.site-header` to `position: static` below `48rem` (sticky on `>= 48rem`) and hid only the `<kbd>Ctrl+K</kbd>` hint below `30rem` while keeping the `Search` button visible.
 - **Why:** Guarantees zero hidden content when JS fails/is disabled, zero layout shift or obscured mobile viewport at 360px, and full keyboard accessibility.
 - **Alternatives rejected:** Hiding `[data-reveal]` elements in CSS on initial parse (risks invisible page if JS fails); keeping a multi-row sticky header on 360px screens.
+
+---
+
+## Phase 4 — Hardening (2026-11-26)
+
+### D-015: Command Palette async `dialog.close()` focus & `inert` race fix without timeouts
+- **Decision:** Updated `js/palette.js` so `closePalette({ restoreFocus })` clears `inert` on `header, main, footer` synchronously before calling `dialog.close()`, sets a `restoreFocusOnClose` boolean (`false` for in-page `#section` jumps, `true` otherwise), and avoids capturing `document.body` / `document.documentElement` as `lastFocused` (falling back to `#palette-trigger` when visible). Also updates `#palette-status` politely on arrow navigation.
+- **Why:** In real browsers, `HTMLDialogElement.close()` queues the `close` event asynchronously. Clearing `inert` synchronously lets `#section` receive focus immediately, while `restoreFocusOnClose = false` prevents the queued `close` listener from pulling focus back to the palette opener without relying on arbitrary `setTimeout` delays.
+- **Alternatives rejected:** `setTimeout(..., 0)` hacks after `dialog.close()`; storing `document.body` and calling `document.body.focus()` on `Ctrl+K` dismissal.
+
+### D-016: Evidence-strict SEO metadata & deferred `sitemap.xml` / favicon / HSTS
+- **Decision:** Added verified Open Graph tags, Twitter Card (`summary`, `@Ricchgold1738`), `Person` JSON-LD (verified facts only), `robots.txt` (without a fake `Sitemap:` hostname), and `404.html`. Intentionally left `<link rel="canonical">`, `og:url`, `og:image`, `sitemap.xml`, favicon links, and `Strict-Transport-Security` (HSTS) unpopulated/pending until Richard confirms the hosting target, production domain, and supplied image assets.
+- **Why:** Publishing invented hostnames or unconfirmed assets would fabricate production metadata and violate the strict no-invention rule.
+- **Alternatives rejected:** Writing `https://example.com/` placeholders in `canonical` or `sitemap.xml`; generating substitute favicon files.
+
+### D-017: Host-neutral `_headers` configuration without choosing a host
+- **Decision:** Created `_headers` (supported by Netlify and Cloudflare Pages; ignored harmlessly by GitHub Pages) mirroring a tightened CSP (`connect-src 'none'; frame-src 'none'; frame-ancestors 'none'`) plus `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and 24-hour CSS/JS `Cache-Control`, omitting `netlify.toml` and HSTS until hosting and HTTPS domain are confirmed.
+- **Why:** Prepares HTTP security headers without making an unapproved hosting decision or claiming headers are active locally.
+- **Alternatives rejected:** Adding `netlify.toml` or HSTS before Netlify vs GitHub Pages is chosen.
