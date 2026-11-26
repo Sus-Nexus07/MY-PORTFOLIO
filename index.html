@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Richard Pereama Obodo — Full-Stack Software Developer (backend-focused) in Lagos, Nigeria. Building reliable software systems with Go, PostgreSQL, TypeScript, and JavaScript.">
+  <meta name="description" content="Richard Pereama Obodo — Full-Stack Software Developer (backend-focused) in Lagos, Nigeria. Building reliable software systems with Go, TypeScript, JavaScript, and PostgreSQL.">
   <title>Richard Pereama Obodo — Full-Stack Software Developer</title>
-  <!-- TODO: Add canonical URL, Open Graph url, and favicon assets once hosting domain and image assets are supplied -->
+  <!-- TODO: Add canonical URL, og:url, and favicon assets once hosting domain and image assets are confirmed -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -38,19 +38,50 @@
     <section id="hero" class="section section--hero" aria-labelledby="hero-title">
       <div class="container hero-layout">
         <div class="stack-md">
-          <p class="eyebrow">Lagos, Nigeria · Phase 1 Foundation Skeleton</p>
+          <p class="eyebrow">Lagos, Nigeria</p>
           <h1 id="hero-title">Richard Pereama Obodo</h1>
-          <p class="hero__subtitle">Full-Stack Software Developer</p>
-          <p class="hero__pitch">Backend-focused. Go, TypeScript, JavaScript, PostgreSQL — building reliable backend systems and practical web software.</p>
+          <p class="hero__role">Full-Stack Software Developer</p>
+          <p class="hero__subtitle">Backend-focused · Go · TypeScript · JavaScript · PostgreSQL</p>
+          <p class="hero__pitch">Building reliable Go and PostgreSQL backends, multi-role web applications, and well-tested software systems.</p>
           <div class="cluster">
             <a class="btn btn--primary" href="#projects">View Projects</a>
             <a class="btn btn--ghost" href="#contact">Contact</a>
           </div>
         </div>
 
-        <aside class="avatar-slot" aria-label="Profile initials placeholder">
-          <div class="avatar-fallback" role="img" aria-label="Initials RO for Richard Pereama Obodo">RO</div>
-          <span class="badge badge--warn">TODO: Add /assets/img/richard.webp</span>
+        <aside class="hero-aside" aria-label="Developer workbench status and profile">
+          <div class="trace-panel" aria-label="Request trace summary">
+            <div class="trace-panel__bar">
+              <span>workbench.trace</span>
+              <span class="trace-panel__status">
+                <span class="trace-panel__dot" aria-hidden="true"></span>
+                <span>200 OK</span>
+              </span>
+            </div>
+            <div class="trace-panel__body">
+              <div class="trace-line">
+                <span class="trace-line__method">GET</span>
+                <span class="trace-line__path">/richard</span>
+                <span class="trace-line__code">200 OK</span>
+              </div>
+              <div class="trace-line">
+                <span>stack:</span>
+                <span class="trace-line__path">go · postgresql · ts · js</span>
+              </div>
+              <div class="trace-line">
+                <span>focus:</span>
+                <span class="trace-line__path">reliable backend systems</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="avatar-card">
+            <div class="avatar-fallback" role="img" aria-label="Initials RO for Richard Pereama Obodo">RO</div>
+            <div class="avatar-card__meta">
+              <span class="avatar-card__name">Richard Pereama Obodo</span>
+              <span class="badge badge--warn">TODO: Add /assets/img/richard.webp</span>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
@@ -58,85 +89,429 @@
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <header class="section__header">
-          <p class="eyebrow">01 / Projects (Ordering Pending Final Confirmation)</p>
-          <h2 id="projects-heading">Selected Engineering Work</h2>
-          <p>Phase 1 structural skeleton. Full cards, inline-SVG architecture diagrams, and confirmed links will be built in Phase 2.</p>
+          <p class="eyebrow">01 / Engineering Work</p>
+          <h2 id="projects-heading">Projects &amp; Technical Case Studies</h2>
+          <p>Ordered from flagship full-stack and backend systems to supporting Go fundamentals. Missing URLs and unverified ownership details are marked as visible TODOs.</p>
         </header>
 
-        <div class="skeleton-grid skeleton-grid--two">
-          <article class="skeleton-card" aria-labelledby="proj-eduflow">
-            <div class="skeleton-card__meta">
-              <span class="badge badge--signal">Proposed #1</span>
-              <span class="badge badge--warn">Deployment: Temporarily unavailable</span>
+        <div class="projects-grid">
+          <!-- 1. EduFlow -->
+          <article class="project-card project-card--featured" aria-labelledby="proj-eduflow">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">01 / FEATURED</span>
+                <span class="badge badge--signal">Actively developed</span>
+                <span class="badge badge--warn">Deployment: Temporarily unavailable</span>
+              </div>
+              <h3 id="proj-eduflow">EduFlow</h3>
             </div>
-            <h3 id="proj-eduflow">EduFlow</h3>
-            <p>Google Classroom-style school platform with multi-role auth, built with Go, PostgreSQL, and a vanilla JS frontend.</p>
-            <p>Existing Railway URL: <a href="https://school-platform-production-62be.up.railway.app/" target="_blank" rel="noopener noreferrer">https://school-platform-production-62be.up.railway.app/</a> (temporarily unavailable — Railway free trial ended, 0/2 production services online; reactivation or migration deferred).</p>
-            <p><span class="badge badge--warn">TODO: Confirm EduFlow repository URL &amp; ownership summary</span></p>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Schools and classes need structured access control across distinct roles for managing coursework and classroom workflows.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Google Classroom-style school platform with a multi-role system and user authentication.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd>I built the application end-to-end.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="EduFlow technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">Vanilla JavaScript</li>
+              <li class="chip">Railway</li>
+            </ul>
+
+            <div class="arch-diagram">
+              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="eduflow-arch-title">
+                <title id="eduflow-arch-title">EduFlow architecture: Vanilla JS client communicates with Go API featuring multi-role auth, backed by PostgreSQL on Railway</title>
+                <rect class="arch-node" x="12" y="20" width="136" height="72" rx="6"></rect>
+                <text class="arch-label" x="80" y="50" text-anchor="middle">Browser Client</text>
+                <text class="arch-sub" x="80" y="70" text-anchor="middle">Vanilla JS</text>
+
+                <line class="arch-edge" x1="148" y1="56" x2="188" y2="56"></line>
+                <polygon class="arch-arrow" points="188,51 198,56 188,61"></polygon>
+
+                <rect class="arch-node arch-node--accent" x="198" y="20" width="160" height="72" rx="6"></rect>
+                <text class="arch-label" x="278" y="50" text-anchor="middle">Go Backend API</text>
+                <text class="arch-sub" x="278" y="70" text-anchor="middle">Multi-role &amp; Auth</text>
+
+                <line class="arch-edge" x1="358" y1="56" x2="398" y2="56"></line>
+                <polygon class="arch-arrow" points="398,51 408,56 398,61"></polygon>
+
+                <rect class="arch-node" x="408" y="20" width="108" height="72" rx="6"></rect>
+                <text class="arch-label" x="462" y="50" text-anchor="middle">PostgreSQL</text>
+                <text class="arch-sub" x="462" y="70" text-anchor="middle">Relational Store</text>
+
+                <line class="arch-edge" x1="516" y1="56" x2="544" y2="56"></line>
+                <polygon class="arch-arrow" points="544,51 552,56 544,61"></polygon>
+
+                <rect class="arch-node arch-node--warn" x="552" y="20" width="76" height="72" rx="6"></rect>
+                <text class="arch-label" x="590" y="50" text-anchor="middle">Railway</text>
+                <text class="arch-sub" x="590" y="70" text-anchor="middle">Trial Ended</text>
+              </svg>
+            </div>
+
+            <details class="project-details">
+              <summary class="project-details__summary">Deployment status &amp; engineering notes</summary>
+              <div class="project-details__body">
+                <p><strong>Deployment status:</strong> The existing Railway deployment URL is temporarily unavailable because the Railway free trial expired (dashboard status: <code>Trial Ended</code>, <code>0/2</code> production services online). This is a hosting trial status, not an application code failure; reactivation or migration is deferred as a future task.</p>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a href="https://school-platform-production-62be.up.railway.app/" target="_blank" rel="noopener noreferrer">Existing Railway URL (Temporarily unavailable)</a>
+              <span class="badge badge--warn">TODO: Confirm EduFlow repository URL</span>
+            </div>
           </article>
 
-          <article class="skeleton-card" aria-labelledby="proj-powerwatch">
-            <div class="skeleton-card__meta">
-              <span class="badge">Private repository</span>
-              <span class="badge badge--signal">Technical case study</span>
+          <!-- 2. PowerWatch (Yunnit) -->
+          <article class="project-card project-card--featured" aria-labelledby="proj-powerwatch">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">02 / CASE STUDY</span>
+                <span class="badge">Private repository</span>
+                <span class="badge badge--signal">Technical case study</span>
+              </div>
+              <h3 id="proj-powerwatch">PowerWatch (working product name: Yunnit)</h3>
             </div>
-            <h3 id="proj-powerwatch">PowerWatch (working product name: Yunnit)</h3>
-            <p>Prepaid electricity forecasting and low-balance alert engine for Nigerian households (Go + PostgreSQL 16). Case study covers forecasting, replay testing, trusted-anchor validation, SQL migrations, request timeouts, and graceful shutdown.</p>
-            <p><span class="badge badge--warn">TODO: Confirm ownership summary (no public repo link)</span></p>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Prepaid electricity households in Nigeria need reliable balance burn-rate forecasting and timely low-balance alerts before power runs out unexpectedly.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Backend prepaid electricity forecasting and low-balance alert engine built with Go and PostgreSQL 16 (documented here strictly as a non-sensitive technical case study).</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm one-sentence ownership statement</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="PowerWatch technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">PostgreSQL 16</li>
+              <li class="chip">SQL migrations</li>
+            </ul>
+
+            <div class="arch-diagram">
+              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="powerwatch-arch-title">
+                <title id="powerwatch-arch-title">PowerWatch backend case study architecture: Go service with forecasting, timeouts, and graceful shutdown paired with replay testing, trusted-anchor validation, and PostgreSQL 16 migrations</title>
+                <rect class="arch-node arch-node--accent" x="12" y="18" width="188" height="76" rx="6"></rect>
+                <text class="arch-label" x="106" y="46" text-anchor="middle">Go Core Service</text>
+                <text class="arch-sub" x="106" y="66" text-anchor="middle">Timeouts &amp; Graceful Shutdown</text>
+
+                <line class="arch-edge" x1="200" y1="56" x2="236" y2="56"></line>
+                <polygon class="arch-arrow" points="236,51 246,56 236,61"></polygon>
+
+                <rect class="arch-node" x="246" y="18" width="196" height="76" rx="6"></rect>
+                <text class="arch-label" x="344" y="46" text-anchor="middle">Forecast &amp; Validation</text>
+                <text class="arch-sub" x="344" y="66" text-anchor="middle">Anchor Checks &amp; Replay Tests</text>
+
+                <line class="arch-edge" x1="442" y1="56" x2="478" y2="56"></line>
+                <polygon class="arch-arrow" points="478,51 488,56 478,61"></polygon>
+
+                <rect class="arch-node arch-node--accent" x="488" y="18" width="140" height="76" rx="6"></rect>
+                <text class="arch-label" x="558" y="46" text-anchor="middle">PostgreSQL 16</text>
+                <text class="arch-sub" x="558" y="66" text-anchor="middle">Versioned Migrations</text>
+              </svg>
+            </div>
+
+            <details class="project-details">
+              <summary class="project-details__summary">Engineering practices covered</summary>
+              <div class="project-details__body">
+                <ul class="clean-list">
+                  <li><strong>Forecasting &amp; low-balance alerts:</strong> models remaining prepaid unit consumption to surface timely alerts.</li>
+                  <li><strong>Trusted-anchor validation &amp; replay testing:</strong> verifies incoming readings against trusted anchor points and replays historical sequences deterministically.</li>
+                  <li><strong>Operational reliability:</strong> schema changes managed through SQL migrations alongside explicit request timeouts and graceful server shutdown.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <span class="badge">Private repository — source code and URL not public</span>
+            </div>
           </article>
 
-          <article class="skeleton-card" aria-labelledby="proj-naijastats">
-            <div class="skeleton-card__meta">
-              <span class="badge badge--warn">In development</span>
-              <span class="badge">Repo coming soon</span>
+          <!-- 3. Naija Stats API -->
+          <article class="project-card" aria-labelledby="proj-naijastats">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">03</span>
+                <span class="badge badge--warn">In development</span>
+              </div>
+              <h3 id="proj-naijastats">Naija Stats API</h3>
             </div>
-            <h3 id="proj-naijastats">Naija Stats API</h3>
-            <p>Go REST API for football teams and player data.</p>
-            <p><span class="badge badge--warn">TODO: Add repository link &amp; ownership summary</span></p>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Sports applications need structured, programmatic REST endpoints for Nigerian football teams and player records.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Go REST API exposing CRUD operations for football teams and player data backed by file-based persistence.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm one-sentence ownership statement</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Naija Stats API technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">REST API</li>
+              <li class="chip">File-based persistence</li>
+            </ul>
+
+            <div class="arch-diagram">
+              <svg class="arch-diagram__svg" viewBox="0 0 560 100" role="img" aria-labelledby="naijastats-arch-title">
+                <title id="naijastats-arch-title">Naija Stats API architecture: HTTP client calls Go REST API CRUD endpoints backed by file-based persistence</title>
+                <rect class="arch-node" x="12" y="16" width="144" height="68" rx="6"></rect>
+                <text class="arch-label" x="84" y="46" text-anchor="middle">API Client</text>
+                <text class="arch-sub" x="84" y="64" text-anchor="middle">HTTP / JSON</text>
+
+                <line class="arch-edge" x1="156" y1="50" x2="196" y2="50"></line>
+                <polygon class="arch-arrow" points="196,45 206,50 196,55"></polygon>
+
+                <rect class="arch-node arch-node--accent" x="206" y="16" width="160" height="68" rx="6"></rect>
+                <text class="arch-label" x="286" y="46" text-anchor="middle">Go REST API</text>
+                <text class="arch-sub" x="286" y="64" text-anchor="middle">CRUD Endpoints</text>
+
+                <line class="arch-edge" x1="366" y1="50" x2="406" y2="50"></line>
+                <polygon class="arch-arrow" points="406,45 416,50 406,55"></polygon>
+
+                <rect class="arch-node" x="416" y="16" width="132" height="68" rx="6"></rect>
+                <text class="arch-label" x="482" y="46" text-anchor="middle">File Storage</text>
+                <text class="arch-sub" x="482" y="64" text-anchor="middle">File-Based Persistence</text>
+              </svg>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/Sus-Nexus07/naija-stats-api" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            </div>
           </article>
 
-          <article class="skeleton-card" aria-labelledby="proj-other">
-            <div class="skeleton-card__meta">
-              <span class="badge badge--warn">Pending verification &amp; links</span>
+          <!-- 4. ScholarVerify -->
+          <article class="project-card" aria-labelledby="proj-scholarverify">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">04</span>
+                <span class="badge badge--signal">Midnight Builder Challenge</span>
+              </div>
+              <h3 id="proj-scholarverify">ScholarVerify</h3>
             </div>
-            <h3 id="proj-other">Additional Work &amp; Open Source</h3>
-            <p>Includes ScholarVerify (Midnight Builder Challenge, React + Vite), FlyRank <code>todo-crud-api</code> (Node.js/Express), and Go fundamentals (<code>ascii-art</code> series, <code>go-reloaded</code>).</p>
-            <p>Open-source GrantFox proof strip and merged-PR claims are withheld until individual PR URLs and merged statuses are verified.</p>
-            <p><span class="badge badge--warn">TODO: Confirm URLs, PR verification &amp; ordering</span></p>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Enabling applicants and reviewers to check scholarship eligibility on the Midnight blockchain.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Scholarship eligibility checker on the Midnight blockchain featuring a React and Vite frontend, built for the Midnight Builder Challenge.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm exact frontend / project contribution scope</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="ScholarVerify technology stack">
+              <li class="chip">React</li>
+              <li class="chip">Vite</li>
+              <li class="chip">Midnight Blockchain</li>
+            </ul>
+
+            <p class="site-footer__text">Architecture diagram omitted until verified repository and Midnight contract boundaries are confirmed.</p>
+
+            <div class="project-links">
+              <span class="badge badge--warn">TODO: Verify ScholarVerify repository &amp; demo links</span>
+            </div>
+          </article>
+
+          <!-- 5. Open-source contributions -->
+          <article class="project-card" aria-labelledby="proj-opensource">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">05</span>
+                <span class="badge badge--warn">Pending individual PR verification</span>
+              </div>
+              <h3 id="proj-opensource">Open-Source Contributions (GrantFox)</h3>
+            </div>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Navigating unfamiliar repositories, conventions, and review workflows to resolve scoped issues in external codebases.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Involves</dt>
+                <dd>GrantFox-related contribution work across external repositories: <code>tributary-protocol</code>, <code>farmledge-labs-platform</code>, <code>synapse-web</code>, <code>Talenttrust-Frontend</code>, <code>scout-off-backend</code>, <code>Adamantine-guild</code>, and <code>IoT-Billing-Service</code>.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Verify individual PR URLs, merged statuses, and per-repo summaries</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Open-source workflow tools">
+              <li class="chip">Git / GitHub</li>
+              <li class="chip">External Codebases</li>
+            </ul>
+
+            <div class="project-links">
+              <a href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">GitHub Profile (Sus-Nexus07)</a>
+              <span class="badge badge--warn">Proof strip withheld until PRs verified</span>
+            </div>
+          </article>
+
+          <!-- 6. FlyRank / todo-crud-api -->
+          <article class="project-card" aria-labelledby="proj-flyrank">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">06</span>
+                <span class="badge">Internship-track project</span>
+              </div>
+              <h3 id="proj-flyrank">FlyRank / todo-crud-api</h3>
+            </div>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Designing clean RESTful resource routing and CRUD operations in Node.js and Express.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Internship-track task CRUD API implemented with Node.js and Express.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm ownership summary &amp; verify repo details</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="FlyRank todo-crud-api technology stack">
+              <li class="chip">Node.js</li>
+              <li class="chip">Express</li>
+              <li class="chip">REST API</li>
+            </ul>
+
+            <div class="project-links">
+              <span class="badge badge--warn">TODO: Verify repository URL &amp; commit history</span>
+            </div>
+          </article>
+
+          <!-- 7. Go fundamentals -->
+          <article class="project-card project-card--featured" aria-labelledby="proj-gofundamentals">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">07</span>
+                <span class="badge">Supporting Go learning exercises</span>
+              </div>
+              <h3 id="proj-gofundamentals">Go Fundamentals (ascii-art series &amp; go-reloaded)</h3>
+            </div>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Building core fluency in Go standard-library string parsing, file I/O, formatting rules, and command-line execution.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Supporting Go learning exercises (the <code>ascii-art</code> series and <code>go-reloaded</code>) focused on foundational Go programming skills rather than production systems.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm repository URLs &amp; one-sentence summary</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Go fundamentals stack">
+              <li class="chip">Go</li>
+              <li class="chip">CLI / Standard Library</li>
+            </ul>
+
+            <div class="project-links">
+              <span class="badge badge--warn">TODO: Confirm repository URLs</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section id="skills" class="section" aria-labelledby="skills-heading">
-      <div class="container stack-md">
+      <div class="container">
         <header class="section__header">
           <p class="eyebrow">02 / Technical Stack</p>
           <h2 id="skills-heading">Skills</h2>
-          <p>Proficiency groupings (Strong / Working / Learning) are pending Richard's confirmation (except Rust: Learning).</p>
+          <p>Grouped by current working depth across backend systems, web tooling, active learning, and secondary design experience.</p>
         </header>
 
-        <ul class="chip-list" aria-label="Confirmed technical skills">
-          <li class="chip">Go</li>
-          <li class="chip">PostgreSQL</li>
-          <li class="chip">SQL migrations</li>
-          <li class="chip">REST APIs</li>
-          <li class="chip">JavaScript</li>
-          <li class="chip">TypeScript</li>
-          <li class="chip">Node.js / Express</li>
-          <li class="chip">Python</li>
-          <li class="chip">Git / GitHub</li>
-          <li class="chip">Railway</li>
-          <li class="chip">Rust (Learning)</li>
-          <li class="chip">Graphic design (Secondary)</li>
-        </ul>
+        <div class="skills-grid">
+          <article class="skill-group" aria-labelledby="skills-strong">
+            <h3 id="skills-strong" class="skill-group__title">
+              <span>Strong</span>
+              <span class="badge badge--ok">Core</span>
+            </h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Go</li>
+              <li class="skill-list__item">Python</li>
+              <li class="skill-list__item">JavaScript</li>
+            </ul>
+          </article>
 
-        <p><span class="badge badge--warn">TODO: Confirm skill tiers &amp; whether Docker should be included</span></p>
+          <article class="skill-group" aria-labelledby="skills-working">
+            <h3 id="skills-working" class="skill-group__title">
+              <span>Working</span>
+              <span class="badge badge--signal">Applied</span>
+            </h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">PostgreSQL</li>
+              <li class="skill-list__item">SQL migrations</li>
+              <li class="skill-list__item">REST APIs</li>
+              <li class="skill-list__item">TypeScript</li>
+              <li class="skill-list__item">Node.js/Express</li>
+              <li class="skill-list__item">Git/GitHub</li>
+              <li class="skill-list__item">Railway</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" aria-labelledby="skills-learning">
+            <h3 id="skills-learning" class="skill-group__title">
+              <span>Learning</span>
+              <span class="badge badge--warn">Active</span>
+            </h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Rust</li>
+              <li class="skill-list__item">Docker</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" aria-labelledby="skills-secondary">
+            <h3 id="skills-secondary" class="skill-group__title">
+              <span>Secondary</span>
+              <span class="badge">Supporting</span>
+            </h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Graphic design</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container stack-md">
+      <div class="container stack-lg">
         <header class="section__header">
           <p class="eyebrow">03 / Background</p>
           <h2 id="about-heading">About, Education &amp; Training</h2>
@@ -148,16 +523,23 @@
           <p>I enjoy turning ideas into functional products, exploring system design, and continuously improving how I build, test, and maintain software.</p>
         </div>
 
-        <div class="skeleton-grid skeleton-grid--two">
-          <article class="skeleton-card" aria-labelledby="edu-heading">
+        <div class="two-col-grid">
+          <article class="panel-card" aria-labelledby="edu-heading">
+            <div class="project-card__meta">
+              <span class="badge badge--signal">2019–2024</span>
+            </div>
             <h3 id="edu-heading">Education</h3>
-            <p><strong>B.Sc. Human Kinetics and Health Education</strong> (2019–2024)</p>
+            <p><strong>B.Sc. Human Kinetics and Health Education</strong></p>
             <p>Delta State College of Education, Mosogar (affiliated with Delta State University, Abraka).</p>
+            <p>A deliberate foundation in structured discipline, health education, and clear communication applied to collaborative software engineering.</p>
           </article>
 
-          <article class="skeleton-card" aria-labelledby="training-heading">
-            <h3 id="training-heading">Continuous Learning</h3>
-            <ul>
+          <article class="panel-card" aria-labelledby="training-heading">
+            <div class="project-card__meta">
+              <span class="badge">Continuous Learning</span>
+            </div>
+            <h3 id="training-heading">Programmes &amp; Training</h3>
+            <ul class="clean-list">
               <li>Stanford Code in Place</li>
               <li>Nobel Global Internship <span class="badge badge--warn">TODO: Confirm details</span></li>
               <li>Learn2Earn</li>
@@ -168,22 +550,33 @@
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-heading">
-      <div class="container stack-md">
+      <div class="container stack-lg">
         <header class="section__header">
           <p class="eyebrow">04 / Contact</p>
           <h2 id="contact-heading">Get in Touch</h2>
-          <p>Available for backend-leaning and full-stack developer roles or internships.</p>
+          <p>Open to backend-leaning and full-stack software developer roles or internships.</p>
         </header>
 
-        <p>Email (no-JS text fallback): <code>richieobodo1738 [at] gmail [dot] com</code></p>
+        <div class="two-col-grid">
+          <article class="panel-card" aria-labelledby="contact-direct">
+            <h3 id="contact-direct">Direct Contact &amp; CV</h3>
+            <p>Email (no-JS fallback): <code>richieobodo1738 [at] gmail [dot] com</code></p>
+            <p class="site-footer__text">Interactive mailto assembly and copy-to-clipboard controls will be added in Phase 3 without changing no-JS access.</p>
+            <div class="cluster">
+              <span class="badge badge--warn">TODO: Supply /assets/Richard-Obodo-CV.pdf (phone removed)</span>
+            </div>
+          </article>
 
-        <ul class="link-list" aria-label="External profiles">
-          <li><a href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">GitHub (Sus-Nexus07)</a></li>
-          <li><a href="https://www.linkedin.com/in/richard-obodo-9195723b4" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://x.com/Ricchgold1738" target="_blank" rel="noopener noreferrer">X (@Ricchgold1738)</a></li>
-        </ul>
-
-        <p><span class="badge badge--warn">TODO: Add /assets/Richard-Obodo-CV.pdf (phone removed) with exact file size</span></p>
+          <article class="panel-card" aria-labelledby="contact-profiles">
+            <h3 id="contact-profiles">Developer Profiles</h3>
+            <p>Lagos, Nigeria</p>
+            <ul class="link-list" aria-label="External profiles">
+              <li><a href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">GitHub (Sus-Nexus07)</a></li>
+              <li><a href="https://www.linkedin.com/in/richard-obodo-9195723b4" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://x.com/Ricchgold1738" target="_blank" rel="noopener noreferrer">X (@Ricchgold1738)</a></li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -191,7 +584,10 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__text">Richard Pereama Obodo · Lagos, Nigeria</p>
-      <p class="site-footer__text">Vanilla HTML &amp; CSS foundation · Zero trackers · Core content works without JavaScript</p>
+      <div class="cluster">
+        <a href="#hero">Back to top</a>
+        <span class="site-footer__text">Vanilla HTML &amp; CSS · Zero trackers · Core content works without JavaScript</span>
+      </div>
     </div>
   </footer>
 </body>

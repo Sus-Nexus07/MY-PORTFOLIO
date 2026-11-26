@@ -44,3 +44,22 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Decision:** Define dark-first surface/accent tokens on `:root`, apply light tokens when `[data-theme="light"]` is set or when `@media (prefers-color-scheme: light)` matches without an explicit dark override (`:root:not([data-theme="dark"])`), and omit non-functional JS-only buttons (theme toggle, command palette trigger) from the visible Phase 1 UI until Phase 3 wires them.
 - **Why:** Meets dark-first design direction while honoring `prefers-color-scheme` and guaranteeing 100% functional navigation and core content with zero JavaScript.
 - **Alternatives rejected:** Rendering inert Theme/Command Palette buttons in Phase 1 (would look broken if clicked before Phase 3); using a JS-only hamburger menu for 4 nav links on mobile (unnecessary complexity when 4 short links wrap cleanly with >= 44px tap targets).
+
+---
+
+## Phase 2 — Sections (2026-11-26)
+
+### D-008: Confirmed skill tiers & zero proficiency bars
+- **Decision:** Structured `#skills` strictly around Richard's confirmed tiers (`Strong`: Go, Python, JavaScript; `Working`: PostgreSQL, SQL migrations, REST APIs, TypeScript, Node.js/Express, Git/GitHub, Railway; `Learning`: Rust, Docker; `Secondary`: Graphic design) using clean monospace cards with zero percentage or progress bars.
+- **Why:** Directly implements Richard's confirmed stack levels and avoids arbitrary numeric self-ratings that fail interviewer scrutiny.
+- **Alternatives rejected:** Percentage bars or star ratings; grouping PostgreSQL or TypeScript under `Strong`.
+
+### D-009: Architecture diagrams scoped strictly to verified implementations
+- **Decision:** Rendered inline-SVG architecture diagrams (styled via CSS custom properties so dark and light themes adapt automatically) only for **EduFlow**, **PowerWatch (Yunnit)**, and **Naija Stats API** (Go REST API → File-Based Persistence, with no database box). Withheld architecture diagrams from **ScholarVerify**, **Open-Source Contributions**, **FlyRank / `todo-crud-api`**, and **Go Fundamentals**.
+- **Why:** Prevents inventing unverified database layers, cloud hosts, or ZK/smart-contract boundaries where implementation details or repos are not yet verified.
+- **Alternatives rejected:** Adding generic Client → API → DB → Deploy diagrams on every card.
+
+### D-010: Native `<details>` / `<summary>` progressive disclosure and CSS-only hero trace
+- **Decision:** Implemented project deep-dive notes (`EduFlow` Railway trial status, `PowerWatch` engineering practices) using native `<details>`/`<summary>`, and built the `GET /richard 200 OK` workbench trace panel in pure HTML/CSS honoring `prefers-reduced-motion`.
+- **Why:** Guarantees progressive disclosure and hero telemetry remain fully usable with JavaScript disabled, while leaving Phase 3 free for interactive enhancements (theme toggle, command palette, scroll reveals, email copy).
+- **Alternatives rejected:** JS-only accordions or JS-rendered SVG/trace widgets that break when JS is off.
