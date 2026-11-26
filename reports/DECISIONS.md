@@ -16,10 +16,12 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Why:** Differentiates from generic neon/purple developer templates while preserving WCAG AA/AAA text contrast in both modes.
 - **Alternatives rejected:** Neon green/cyan terminal clichés (reads like a template and hurts editorial readability); pure monochrome (lacks clear visual hierarchy for primary CTAs).
 
-### D-003: Recommended Headliner & Project Ordering (Pending Richard's Approval)
-- **Decision (Proposed):** Rank **PowerWatch (Yunnit)** #1 (headliner) and **EduFlow** #2, followed by **Naija Stats API**, **ScholarVerify**, **Open-Source (GrantFox Bounties)**, **FlyRank (`todo-crud-api`)**, and **Go Fundamentals (`ascii-art`, `go-reloaded`)**. Surface the GrantFox open-source proof early in a compact credibility band above or at the top of Projects.
-- **Why:** For backend-leaning roles, PowerWatch highlights production-grade Go + PostgreSQL 16 engineering concepts (forecasting, replay testing, trusted-anchor validation, migrations, timeouts, graceful shutdown) and already has a confirmed repo identifier (`Sus-Nexus07/powerwatch`). EduFlow sits immediately at #2 as full-stack proof with auth and Railway deployment—or can be swapped to #1 if Richard prefers leading with a live interactive Railway URL.
-- **Alternatives rejected:** Leading with ScholarVerify (frontend-heavy React/Vite rather than primary Go/PostgreSQL stack); leading with Open-Source PRs alone (strong social proof, but owned systems better demonstrate end-to-end architecture).
+### D-003: Proposed First Project & Ordering Policy (Amended 2026-11-26)
+- **Decision (Amended per Phase 0 Review):** Keep **EduFlow** as the proposed **first project**, subject to confirmation of its repository URL and live demo status. Do **not** finalize project ordering yet. Retain EduFlow's existing Railway URL (`https://school-platform-production-62be.up.railway.app/`) labeled **temporarily unavailable** because the Railway free trial expired (`"Trial Ended"`, `0/2` production services online) — never describe it as a code failure, never claim it is live, and defer reactivation/migration.
+- **PowerWatch (Yunnit) Scope:** PowerWatch is a **PRIVATE** repository. Do **not** link `Sus-Nexus07/powerwatch` publicly or expose private source code; present it strictly as an approved, non-sensitive technical case study.
+- **Open-Source Proof Strip Deferred:** Do **not** publish the open-source proof strip or claim seven merged PRs until individual PR URLs and merged status are verified.
+- **Why:** Prevents publishing broken/private links, misrepresenting Railway trial expiration as live availability or a code bug, or making unverified open-source claims in an interview.
+- **Alternatives rejected:** Leading with PowerWatch before EduFlow links are resolved (rejected per Richard's review); claiming 7 merged PRs before verification.
 
 ### D-004: Static-first contact & obfuscated email without a backend surface
 - **Decision:** Use `mailto:` + copy-to-clipboard button as the primary contact mechanism, assembling `richieobodo1738@gmail.com` in JS from split parts while rendering a human-readable `[at]` / `[dot]` fallback in HTML when JS is off. Omit any phone number.
@@ -27,5 +29,18 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Alternatives rejected:** Custom backend contact endpoint (violates static-only constraint); third-party form provider by default (unnecessary dependency unless Richard explicitly requests a form).
 
 ### D-005: Strict separation of confirmed facts vs. TODO placeholders
-- **Decision:** Never infer or invent project URLs, ownership claims, Docker proficiency, Nobel Global Internship details, or asset sizes. Every unconfirmed item is explicitly logged in `REPORT-0.md` and marked with a visible `TODO` until Richard confirms.
+- **Decision:** Never infer or invent project URLs, ownership claims, Docker proficiency, Nobel Global Internship details, canonical domain/sitemap hostname, or asset sizes. Every unconfirmed item is explicitly logged and marked with a visible `TODO` until Richard confirms.
 - **Why:** Protects interview integrity—Richard must be able to defend every line, metric, link, and technology on the site honestly.
+
+### D-006: Skill classifications pending & zero substitute assets (2026-11-26)
+- **Decision:** Do not automatically classify skills as `Strong` (only `Rust` is confirmed as `Learning`, and `Graphic design` as secondary); leave all other proficiency tiers pending Richard's confirmation. Use `RO` initials and system-font fallbacks for missing image/font assets without fetching or generating substitutes.
+- **Why:** Avoids overclaiming proficiency in interviews or introducing unapproved third-party assets.
+
+---
+
+## Phase 1 — Foundation (2026-11-26)
+
+### D-007: Dark-first tokens with OS `prefers-color-scheme` respect and zero-JS navigation
+- **Decision:** Define dark-first surface/accent tokens on `:root`, apply light tokens when `[data-theme="light"]` is set or when `@media (prefers-color-scheme: light)` matches without an explicit dark override (`:root:not([data-theme="dark"])`), and omit non-functional JS-only buttons (theme toggle, command palette trigger) from the visible Phase 1 UI until Phase 3 wires them.
+- **Why:** Meets dark-first design direction while honoring `prefers-color-scheme` and guaranteeing 100% functional navigation and core content with zero JavaScript.
+- **Alternatives rejected:** Rendering inert Theme/Command Palette buttons in Phase 1 (would look broken if clicked before Phase 3); using a JS-only hamburger menu for 4 nav links on mobile (unnecessary complexity when 4 short links wrap cleanly with >= 44px tap targets).

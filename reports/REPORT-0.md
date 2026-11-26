@@ -2,7 +2,15 @@
 
 **Date:** 2026-11-26  
 **Target Deadline:** Friday, Nov 27, 2026  
-**Phase Status:** Complete — awaiting Richard's confirmation and `"continue"` before Phase 1.
+**Phase Status:** Reviewed and amended per Richard's Phase 0 corrections — Phase 1 authorized.
+
+> **Phase 0 Review Clarifications (Applied 2026-11-26):**
+> 1. **PowerWatch/Yunnit** is a **PRIVATE** repository — do not link publicly or expose private source code; present only as an approved non-sensitive technical case study.
+> 2. **EduFlow** remains the proposed first project (ordering not finalized yet). Existing Railway URL `https://school-platform-production-62be.up.railway.app/` is **temporarily unavailable** because the Railway free trial expired (`"Trial Ended"`, `0/2` production services online) — not an application code failure, not claimed live, reactivation/migration deferred.
+> 3. **Open-source proof strip** and claims of "7 merged PRs" are **withheld** until individual PRs and merged status are verified.
+> 4. **Skill proficiency classifications** (`Strong` / `Working` / `Learning`) are **pending Richard's confirmation** (do not auto-classify skills as `Strong`; `Rust` remains `Learning`, `Graphic design` secondary).
+> 5. **Missing assets** use `RO` initials and system-font fallbacks only — do not fetch or generate substitute assets.
+> 6. **No guessed metadata:** Do not guess canonical domain, sitemap hostname, unconfirmed project URLs, or missing contact details.
 
 ---
 
@@ -87,14 +95,12 @@ MY-PORTFOLIO/
 
 ## 3. Key Decisions and WHY
 
-1. **Proposed Headliner & Project Ordering (`D-003` — Pending Richard's Approval):**
-   - **Proposed Rank #1 (Headliner): PowerWatch (Yunnit)** — Go + PostgreSQL 16 prepaid electricity forecasting & low-balance alerts. *Why:* Immediately demonstrates production backend engineering depth (forecasting, replay testing, trusted-anchor validation, SQL migrations, request timeouts, graceful shutdown) and already has a confirmed repo name (`Sus-Nexus07/powerwatch`).
-   - **Proposed Rank #2: EduFlow** — Go + PostgreSQL + vanilla JS school platform on Railway. *Why:* Strong multi-role auth + full-stack deployed showcase. *(Alternative: swap EduFlow to #1 if it has a public live Railway URL recruiters can click immediately, while PowerWatch stays #2.)*
-   - **Proposed Rank #3: Naija Stats API** — Go REST API (`In development`, `"Repo coming soon"` + TODO). *Why:* Reinforces Go API specialization alongside PowerWatch & EduFlow.
-   - **Proposed Rank #4: ScholarVerify** — Midnight blockchain ZK eligibility checker (React + Vite, Midnight Builder Challenge). *Why:* Shows breadth in TypeScript/React frontend and emerging tech.
-   - **Proposed Rank #5: Open-Source Contributions (GrantFox Bounties)** — Merged PRs across 7 external repos (`tributary-protocol`, `farmledge-labs-platform`, `synapse-web`, `Talenttrust-Frontend`, `scout-off-backend`, `Adamantine-guild`, `IoT-Billing-Service`). *Why:* High-trust proof of working inside unfamiliar codebases (also teased early in the proof strip).
-   - **Proposed Rank #6: FlyRank Internship Track (`todo-crud-api`)** — Node.js/Express with staged commits. *Why:* Shows secondary JS/Node backend discipline.
-   - **Proposed Rank #7: Go Fundamentals (`ascii-art` series, `go-reloaded`)** — *Why:* Shows foundational Go command-line and string-processing rigor without overshadowing system-level projects.
+1. **Proposed First Project & Ordering Policy (`D-003` — Amended per Phase 0 Review):**
+   - **Proposed Rank #1: EduFlow** — Go + PostgreSQL + vanilla JS school platform. Existing Railway URL (`https://school-platform-production-62be.up.railway.app/`) is retained and labeled **temporarily unavailable** (Railway free trial ended, `0/2` production services online — not an application code failure, not claimed live). Final project ordering remains open pending repo URL & ownership confirmation.
+   - **PowerWatch (Yunnit)** — **PRIVATE** repository; no public repo link will be published and no source code exposed. Presented strictly as an approved, non-sensitive technical case study (Go + PostgreSQL 16: forecasting, replay testing, trusted-anchor validation, migrations, timeouts, graceful shutdown).
+   - **Naija Stats API** — Go REST API (`In development`, `"Repo coming soon"` + TODO).
+   - **ScholarVerify**, **FlyRank (`todo-crud-api`)**, **Go Fundamentals (`ascii-art`, `go-reloaded`)** — pending repo/live URLs, ownership summaries, and final ordering.
+   - **Open-Source (GrantFox Bounties)** — proof strip and "7 merged PRs" claim **withheld** until individual PR URLs and merged statuses are verified.
 2. **Dark-First Workbench Tokens (`D-002`):** High-contrast slate + copper-amber + slate-teal chosen over neon/gradient palettes to feel like an engineering tool and pass WCAG AA comfortably.
 3. **Static Mailto + Obfuscated Email (`D-004`):** Chosen over a contact form backend to keep zero backend attack surface and avoid third-party rate-limit dependencies unless Richard wants a form added.
 
@@ -205,38 +211,34 @@ drwxr-xr-x 2 nobody nogroup  4096 Aug  5  2025 ubuntu
 ## 8. Open Questions, Risks & Exact Inputs Needed From Richard
 
 ### Confirmed Facts vs. Assumptions Check
-- **Confirmed:** Name (`Richard Pereama Obodo`), Title (`Full-Stack Software Developer`), Subtitle, Location (`Lagos, Nigeria`), Email (`richieobodo1738@gmail.com`), LinkedIn, X, GitHub handle/profile (`Sus-Nexus07` / `https://github.com/Sus-Nexus07`), Verbatim Bio, Education (`B.Sc. Human Kinetics and Health Education`, 2019–2024, Mosogar / DELSU Abraka), Training names (`Stanford Code in Place`, `Nobel Global Internship`, `Learn2Earn`), PowerWatch repo path (`Sus-Nexus07/powerwatch`), Naija Stats API (`In development`, no repo link yet).
+- **Confirmed:** Name (`Richard Pereama Obodo`), Title (`Full-Stack Software Developer`), Subtitle, Location (`Lagos, Nigeria`), Email (`richieobodo1738@gmail.com`), LinkedIn, X, GitHub handle/profile (`Sus-Nexus07` / `https://github.com/Sus-Nexus07`), Verbatim Bio, Education (`B.Sc. Human Kinetics and Health Education`, 2019–2024, Mosogar / DELSU Abraka), Training names (`Stanford Code in Place`, `Nobel Global Internship`, `Learn2Earn`), EduFlow Railway URL (`https://school-platform-production-62be.up.railway.app/`, temporarily unavailable due to expired Railway free trial, `0/2` services online), PowerWatch is a **PRIVATE** repository (case study only, no public link), Naija Stats API (`In development`, no repo link yet), `Rust` (`Learning`), `Graphic design` (secondary).
 - **Assumptions / Unresolved (DO NOT GUESS — awaiting your answers):**
 
-1. **Headliner & Ordering Approval:**
-   - Do you approve **PowerWatch (Yunnit)** as #1 Headliner and **EduFlow** as #2 (or prefer EduFlow #1)?
-   - Where should **Naija Stats API** sit in the order (proposed #3, right after PowerWatch and EduFlow)?
-   - For PowerWatch, should the card title read `PowerWatch` with subtitle `Working product name: Yunnit`, or `PowerWatch (Yunnit)`?
+1. **Project Ordering & Headliner Confirmation:**
+   - Confirm final ordering of all projects once EduFlow repository URL and live demo reactivation/migration status are decided.
+   - For PowerWatch, confirm preferred card title wording (`PowerWatch (working product name: Yunnit)` vs `PowerWatch`).
 
 2. **Missing Project Links, Ownership & Technical Clarifications:**
-   - **EduFlow:** Repo URL? Public Railway live URL? One-sentence "what I owned"? Any screenshots?
-   - **PowerWatch (`Sus-Nexus07/powerwatch`):** Confirm `https://github.com/Sus-Nexus07/powerwatch` is public and safe to link. Any live URL? One-sentence "what I owned"?
+   - **EduFlow:** Repository URL? One-sentence "what I owned"? Any screenshots?
+   - **PowerWatch (Yunnit):** One-sentence "what I owned" (remember: private repo, no public link)?
    - **Naija Stats API:** One-sentence "what I owned"? Any database/storage tech already chosen (or keep as "Go REST API" only)?
    - **ScholarVerify:** Repo URL? Live demo URL? One-sentence "what I owned" (e.g., React + Vite frontend only, or ZK/Midnight work too)?
-   - **GrantFox Open-Source (`tributary-protocol`, `farmledge-labs-platform`, `synapse-web`, `Talenttrust-Frontend`, `scout-off-backend`, `Adamantine-guild`, `IoT-Billing-Service`):** Exact GitHub repo/PR URLs and 1 short phrase per repo on what your merged PR did (otherwise I will mark individual PR links as TODO and link to `https://github.com/Sus-Nexus07`).
+   - **GrantFox Open-Source (`tributary-protocol`, `farmledge-labs-platform`, `synapse-web`, `Talenttrust-Frontend`, `scout-off-backend`, `Adamantine-guild`, `IoT-Billing-Service`):** Exact GitHub PR URLs and verified merged status for each PR before publishing any open-source proof strip or count.
    - **FlyRank (`todo-crud-api`):** Repo URL? One-sentence "what I owned" and persistence layer (if any)?
    - **Go Fundamentals (`ascii-art` series, `go-reloaded`):** Repo URL(s) and one-sentence "what I owned"?
 
 3. **Missing Assets:**
-   - `/assets/img/richard.webp`: Please supply or confirm we should ship Phase 1–2 with the clean `RO` initials placeholder until you add it.
-   - `/assets/Richard-Obodo-CV.pdf`: Please supply the sanitized PDF (phone number removed) so we can show its exact file size on the CV download button.
-   - **Self-hosted `.woff2` fonts:** Do you prefer `Space Grotesk` + `JetBrains Mono` (and can you confirm fetching/adding their `.woff2` files into `/assets/fonts/`), or another pairing?
+   - `/assets/img/richard.webp`: Using `RO` initials placeholder until supplied.
+   - `/assets/Richard-Obodo-CV.pdf`: Please supply the sanitized PDF (phone number removed) so we can render the download button with exact file size.
+   - **Self-hosted `.woff2` fonts:** Using system font stacks until `.woff2` files are supplied/confirmed (no substitute assets fetched or generated).
 
 4. **Skills & Background Details:**
-   - **Docker:** Confirm whether to include Docker, and in which tier (`Strong`, `Working`, or `Learning`).
-   - **Skill Tiers:** Please confirm or adjust this proposed grouping:
-     - **Strong:** Go, PostgreSQL, SQL migrations, REST APIs, Git/GitHub
-     - **Working:** JavaScript, TypeScript, Node.js/Express, Python, Railway, Graphic Design *(secondary)*
-     - **Learning:** Rust *(+ Docker if confirmed)*
+   - **Docker:** Confirm whether to include Docker, and in which tier.
+   - **Skill Tiers (`Strong` / `Working` / `Learning`):** Pending your exact classification for all skills other than `Rust` (`Learning`) and `Graphic design` (secondary).
    - **Nobel Global Internship (and Stanford Code in Place / Learn2Earn):** Please share the 1-line details/year you want shown for Nobel Global Internship (and optionally the other two).
 
-5. **Deployment & Optional Features:**
-   - **Hosting Target:** **Netlify** (supports `_headers` / `netlify.toml` HTTP security headers) or **GitHub Pages**?
+5. **Deployment, Canonical Domain & Optional Features:**
+   - **Hosting Target & Canonical Hostname:** Confirm **Netlify** vs **GitHub Pages** and your exact production domain/URL before generating `canonical`, `og:url`, or `sitemap.xml` (never guessed).
    - **Contact:** Keep `mailto:` + copy button only, or also add Netlify Forms / Formspree?
    - **Optional GitHub Stats (Phase 3):** Should we add a client-side public GitHub API fetch (with static fallback) or keep 100% static data?
 

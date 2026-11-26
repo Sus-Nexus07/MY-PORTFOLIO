@@ -1,0 +1,137 @@
+/*
+ * Design Tokens — "Backend Engineer's Workbench"
+ * Dark-first neutral slate palette with 2 brand colors:
+ *   1. Copper-Amber (--brand-accent) reserved for primary CTAs & focal rings (Von Restorff effect)
+ *   2. Slate-Teal (--brand-signal) for technical metadata & status accents
+ * Typography uses system stacks until self-hosted .woff2 assets are supplied.
+ */
+
+:root {
+  color-scheme: dark light;
+
+  /* Neutrals — Dark Mode (Default) */
+  --bg-canvas: #0d1117;
+  --bg-surface: #151b23;
+  --bg-elevated: #1c2430;
+  --bg-code: #0a0e13;
+
+  --border-subtle: #2a3444;
+  --border-strong: #3d4b61;
+
+  --text-primary: #edf2f7;
+  --text-secondary: #b0bccb;
+  --text-muted: #8493a6;
+
+  /* Brand Colors (2) */
+  --brand-accent: #e09f3e;
+  --brand-accent-hover: #eca947;
+  --brand-accent-subtle: rgba(224, 159, 62, 0.14);
+  --on-accent: #0d1117;
+
+  --brand-signal: #4ea8b8;
+  --brand-signal-subtle: rgba(78, 168, 184, 0.14);
+
+  /* Semantic Status Tokens */
+  --status-ok: #4caf7d;
+  --status-warn: #d4a359;
+  --status-muted: #8493a6;
+
+  /* Typography */
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 4.5vw, 3.25rem);
+
+  --leading-tight: 1.18;
+  --leading-normal: 1.6;
+
+  /* Spacing Scale (8px base, with 4px half-step) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 1rem;     /* 16px */
+  --space-4: 1.5rem;   /* 24px */
+  --space-5: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --space-7: 4rem;     /* 64px */
+  --space-8: 6rem;     /* 96px */
+
+  /* Layout & Surfaces */
+  --container-max: 70rem;
+  --measure: 65ch;
+  --header-height: 4.5rem;
+  --tap-min: 44px;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Explicit Light Theme Override (persisted in Phase 3) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceff4;
+  --bg-code: #e7ebf0;
+
+  --border-subtle: #d5dde7;
+  --border-strong: #9aa7b8;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #525e6f;
+
+  --brand-accent: #9c5308;
+  --brand-accent-hover: #844506;
+  --brand-accent-subtle: rgba(156, 83, 8, 0.1);
+  --on-accent: #ffffff;
+
+  --brand-signal: #196472;
+  --brand-signal-subtle: rgba(25, 100, 114, 0.1);
+
+  --status-ok: #1f7a4c;
+  --status-warn: #945d0c;
+  --status-muted: #525e6f;
+}
+
+/* Respect OS Light Mode automatically when user has not forced dark mode */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --bg-canvas: #f6f7f9;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eceff4;
+    --bg-code: #e7ebf0;
+
+    --border-subtle: #d5dde7;
+    --border-strong: #9aa7b8;
+
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #525e6f;
+
+    --brand-accent: #9c5308;
+    --brand-accent-hover: #844506;
+    --brand-accent-subtle: rgba(156, 83, 8, 0.1);
+    --on-accent: #ffffff;
+
+    --brand-signal: #196472;
+    --brand-signal-subtle: rgba(25, 100, 114, 0.1);
+
+    --status-ok: #1f7a4c;
+    --status-warn: #945d0c;
+    --status-muted: #525e6f;
+  }
+}
