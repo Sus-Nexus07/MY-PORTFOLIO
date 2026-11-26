@@ -8,6 +8,7 @@
   <meta name="description" content="Richard Pereama Obodo — Full-Stack Software Developer (backend-focused) in Lagos, Nigeria. Building reliable software systems with Go, TypeScript, JavaScript, and PostgreSQL.">
   <title>Richard Pereama Obodo — Full-Stack Software Developer</title>
   <!-- TODO: Add canonical URL, og:url, and favicon assets once hosting domain and image assets are confirmed -->
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -33,9 +34,12 @@
       </nav>
 
       <!-- Phase 3 progressive-enhancement controls (hidden until JS initializes) -->
-      <div class="cluster" data-js-controls hidden>
-        <button id="palette-trigger" class="btn btn--ghost" type="button" aria-haspopup="dialog" hidden>Command Palette</button>
-        <button id="theme-toggle" class="btn btn--ghost" type="button" aria-pressed="false" hidden>Theme</button>
+      <div class="site-header__controls" data-js-controls hidden>
+        <button id="palette-trigger" class="btn btn--ghost btn--compact" type="button" aria-haspopup="dialog" aria-controls="command-palette" aria-label="Open command palette (Ctrl+K or Cmd+K)" hidden>
+          <span>Search</span>
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+        <button id="theme-toggle" class="btn btn--ghost btn--compact" type="button" aria-pressed="false" hidden>Theme: Dark</button>
       </div>
     </div>
   </header>
@@ -94,15 +98,18 @@
 
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
-        <header class="section__header">
-          <p class="eyebrow">01 / Engineering Work</p>
-          <h2 id="projects-heading">Projects &amp; Technical Case Studies</h2>
-          <p>Ordered per the Phase 0 proposal (headliner decision pending Richard's approval). Missing URLs and unverified ownership details are marked as visible TODOs.</p>
-        </header>
+        <div class="section__header-row">
+          <header class="section__header">
+            <p class="eyebrow">01 / Engineering Work</p>
+            <h2 id="projects-heading">Projects &amp; Technical Case Studies</h2>
+            <p>Ordered per the Phase 0 proposal (headliner decision pending Richard's approval). Missing URLs and unverified ownership details are marked as visible TODOs.</p>
+          </header>
+          <button id="projects-toggle-all" class="btn btn--ghost btn--compact" type="button" aria-expanded="false" hidden>Expand all notes</button>
+        </div>
 
         <div class="projects-grid">
           <!-- 1. PowerWatch (Yunnit) — Proposed Headliner (pending approval) -->
-          <article class="project-card project-card--featured" aria-labelledby="proj-powerwatch">
+          <article class="project-card project-card--featured" data-reveal aria-labelledby="proj-powerwatch">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">01 / PROPOSED HEADLINER (PENDING APPROVAL)</span>
@@ -173,7 +180,7 @@
           </article>
 
           <!-- 2. EduFlow -->
-          <article class="project-card project-card--featured" aria-labelledby="proj-eduflow">
+          <article class="project-card project-card--featured" data-reveal aria-labelledby="proj-eduflow">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">02 / FEATURED</span>
@@ -249,7 +256,7 @@
           </article>
 
           <!-- 3. Naija Stats API -->
-          <article class="project-card" aria-labelledby="proj-naijastats">
+          <article class="project-card" data-reveal aria-labelledby="proj-naijastats">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">03</span>
@@ -308,7 +315,7 @@
           </article>
 
           <!-- 4. ScholarVerify -->
-          <article class="project-card" aria-labelledby="proj-scholarverify">
+          <article class="project-card" data-reveal aria-labelledby="proj-scholarverify">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">04</span>
@@ -346,7 +353,7 @@
           </article>
 
           <!-- 5. Open-source contributions -->
-          <article class="project-card" aria-labelledby="proj-opensource">
+          <article class="project-card" data-reveal aria-labelledby="proj-opensource">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">05</span>
@@ -382,7 +389,7 @@
           </article>
 
           <!-- 6. FlyRank / todo-crud-api -->
-          <article class="project-card" aria-labelledby="proj-flyrank">
+          <article class="project-card" data-reveal aria-labelledby="proj-flyrank">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">06</span>
@@ -418,7 +425,7 @@
           </article>
 
           <!-- 7. Go fundamentals -->
-          <article class="project-card project-card--featured" aria-labelledby="proj-gofundamentals">
+          <article class="project-card project-card--featured" data-reveal aria-labelledby="proj-gofundamentals">
             <div class="project-card__header">
               <div class="project-card__meta">
                 <span class="project-card__rank">07</span>
@@ -463,7 +470,7 @@
           <p>Grouped by current working depth across backend systems, web tooling, active learning, and secondary design experience.</p>
         </header>
 
-        <div class="skills-grid">
+        <div class="skills-grid" data-reveal>
           <article class="skill-group" aria-labelledby="skills-strong">
             <h3 id="skills-strong" class="skill-group__title">
               <span>Strong</span>
@@ -529,7 +536,7 @@
           <p>I enjoy turning ideas into functional products, exploring system design, and continuously improving how I build, test, and maintain software.</p>
         </div>
 
-        <div class="two-col-grid">
+        <div class="two-col-grid" data-reveal>
           <article class="panel-card" aria-labelledby="edu-heading">
             <div class="project-card__meta">
               <span class="badge badge--signal">2019–2024</span>
@@ -563,11 +570,15 @@
           <p>Open to backend-leaning and full-stack software developer roles or internships.</p>
         </header>
 
-        <div class="two-col-grid">
+        <div class="two-col-grid" data-reveal>
           <article class="panel-card" aria-labelledby="contact-direct">
             <h3 id="contact-direct">Direct Contact &amp; CV</h3>
-            <p>Email (no-JS fallback): <code>richieobodo1738 [at] gmail [dot] com</code></p>
-            <p class="site-footer__text">Interactive mailto assembly and copy-to-clipboard controls will be added in Phase 3 without changing no-JS access.</p>
+            <p id="email-fallback">Email (no-JS fallback): <code>richieobodo1738 [at] gmail [dot] com</code></p>
+            <div class="cluster">
+              <a id="email-link" class="btn btn--primary" href="#contact" hidden>Email</a>
+              <button id="copy-email-btn" class="btn btn--ghost" type="button" hidden>Copy email</button>
+            </div>
+            <p id="email-copy-status" class="status-note" role="status" aria-live="polite"></p>
             <div class="cluster">
               <span class="badge badge--warn">TODO: Supply /assets/Richard-Obodo-CV.pdf (phone removed)</span>
             </div>
@@ -592,9 +603,26 @@
       <p class="site-footer__text">Richard Pereama Obodo · Lagos, Nigeria</p>
       <div class="cluster">
         <a href="#hero">Back to top</a>
-        <span class="site-footer__text">Vanilla HTML &amp; CSS · Zero trackers · Core content works without JavaScript</span>
+        <span class="site-footer__text">Press Ctrl+K / Cmd+K for quick navigation · Core content works without JavaScript</span>
       </div>
     </div>
   </footer>
+
+  <dialog id="command-palette" class="cmd-dialog" aria-labelledby="palette-title">
+    <h2 id="palette-title" class="sr-only">Command Palette</h2>
+    <div class="cmd-dialog__header">
+      <label for="palette-input" class="sr-only">Search sections, projects, actions, and external links</label>
+      <input id="palette-input" class="cmd-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to section, project, action, or link...">
+      <button id="palette-close" class="btn btn--ghost btn--compact" type="button" aria-label="Close command palette">Esc</button>
+    </div>
+    <p id="palette-status" class="sr-only" aria-live="polite"></p>
+    <ul id="palette-list" class="cmd-list" aria-label="Command palette destinations"></ul>
+    <div class="cmd-dialog__footer">
+      <span>Arrow keys to navigate · Enter to open</span>
+      <span>Esc to close</span>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

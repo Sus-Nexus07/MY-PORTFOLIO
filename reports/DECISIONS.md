@@ -68,3 +68,22 @@ Running log of key architectural, UX, design, security, and content decisions ac
 - **Decision:** Reaffirmed the original portfolio brief and Phase 0 "Backend Engineer's Workbench" design direction as authoritative (request-trace hero, inline-SVG architecture diagrams, command palette, theme toggle, scroll reveals, UX psychology, accessibility, SEO, security, performance), while retaining all subsequent confirmed content additions from Richard. Restored the Phase 2 project ordering to the Phase 0 proposal (`1. PowerWatch (Yunnit)` — proposed headliner; `2. EduFlow`; `3. Naija Stats API`; `4. ScholarVerify`; `5. Open-source contributions`; `6. FlyRank / todo-crud-api`; `7. Go fundamentals`), keeping final headliner approval pending Richard's explicit confirmation. Added `hidden` Phase 3 control slots (`#palette-trigger`, `#theme-toggle`) and `[hidden] { display: none !important; }` in CSS so no inert JS buttons appear before Phase 3.
 - **Why:** Prevents accidental drift from the original workbench architecture while respecting Richard's pending headliner decision and factual guardrails.
 - **Alternatives rejected:** Keeping EduFlow #1 after the ordering correction; dropping any Phase 0 workbench requirement simply because it was not repeated in Phase 2 prompts.
+
+---
+
+## Phase 3 — Interactivity (2026-11-26)
+
+### D-012: Synchronous `js/theme-init.js` bootstrap + CSS `:root:not([data-theme="dark"])` for zero-flash theme persistence
+- **Decision:** Added a tiny external `<script src="js/theme-init.js">` in `<head>` (strictly same-origin, zero inline script) that reads `localStorage` inside `try/catch` and sets `document.documentElement.dataset.theme` before CSS paint, paired with `js/theme.js` for toggling and OS `prefers-color-scheme: light` fallback when no stored preference exists.
+- **Why:** Prevents a flash of dark/light theme on reload under `script-src 'self'` CSP, preserves dark mode as default when no preference is set, respects `prefers-color-scheme` only when unoverridden, and degrades safely if `localStorage` throws.
+- **Alternatives rejected:** Inline `<script>` in `<head>` (would violate strict `script-src 'self'` CSP); setting theme only after `DOMContentLoaded` (causes visible FOUC on reload).
+
+### D-013: Native `<dialog>` Command Palette with `inert` background & semantic `<a>`/`<button>` entries
+- **Decision:** Built the `Ctrl/Cmd+K` Command Palette (`js/palette.js`) around native `<dialog>.showModal()` with `inert` applied to `header`, `main`, `footer` while open, constructing filtered rows via `createElement` and `textContent` using native `<a>` (section/external links) and `<button>` (actions) inside `<ul>`, with `ArrowUp`/`ArrowDown`/`Enter`/`Escape` keyboard navigation and focus restoration to the triggering control on close.
+- **Why:** Native `<dialog>` provides top-layer stacking and modal isolation without third-party libraries; semantic `<a>`/`<button>` items avoid invalid ARIA `listbox` children violations and avoid popup-blocker issues on external links.
+- **Alternatives rejected:** Third-party command palette libraries; `div[role="dialog"]` custom focus-trap hacks; injecting HTML strings with `innerHTML`.
+
+### D-014: Post-init, below-the-fold-only `IntersectionObserver` scroll reveals & mobile static header
+- **Decision:** `js/reveal.js` only marks elements `[data-reveal="pending"]` *after* `IntersectionObserver` initializes successfully, skips elements already above/inside the viewport (`rect.top < window.innerHeight * 0.92`), reveals immediately on `focusin` for keyboard tabbing, and skips entirely when `prefers-reduced-motion: reduce` is set. Additionally, switched `.site-header` to `position: static` below `48rem` (sticky on `>= 48rem`) and hid only the `<kbd>Ctrl+K</kbd>` hint below `30rem` while keeping the `Search` button visible.
+- **Why:** Guarantees zero hidden content when JS fails/is disabled, zero layout shift or obscured mobile viewport at 360px, and full keyboard accessibility.
+- **Alternatives rejected:** Hiding `[data-reveal]` elements in CSS on initial parse (risks invisible page if JS fails); keeping a multi-row sticky header on 360px screens.
