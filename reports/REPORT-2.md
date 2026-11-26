@@ -11,9 +11,9 @@
 Phase 2 populated all core portfolio sections in [index.html](file:///home/gamp/robodo/MY-PORTFOLIO/index.html) and styled them in [layout.css](file:///home/gamp/robodo/MY-PORTFOLIO/css/layout.css) and [components.css](file:///home/gamp/robodo/MY-PORTFOLIO/css/components.css) using pure HTML and CSS, keeping every section readable and usable with JavaScript disabled:
 
 - **Hero (`#hero`):** Exact identity (`Richard Pereama Obodo`, `Full-Stack Software Developer`, `Backend-focused · Go · TypeScript · JavaScript · PostgreSQL`, `Lagos, Nigeria`), backend reliability pitch, Von Restorff primary CTA (`View Projects`) + secondary CTA (`Contact`), pure-CSS `GET /richard 200 OK` workbench trace panel (honoring `prefers-reduced-motion`), and `RO` initials fallback card with a visible `TODO` for `/assets/img/richard.webp`.
-- **Projects (`#projects`) in confirmed ordering (1–7):**
-  1. **EduFlow** — Google Classroom-style platform (`Go`, `PostgreSQL`, `Vanilla JavaScript`, `Railway`), multi-role auth, `"I built the application end-to-end."`, accurate 4-node inline-SVG architecture diagram, existing Railway URL (`https://school-platform-production-62be.up.railway.app/`) labeled **temporarily unavailable** due to expired Railway free trial (`Trial Ended`, `0/2` production services online — not a code failure), and visible `TODO` for repository URL.
-  2. **PowerWatch (working product name: Yunnit)** — Private-repository technical case study (`Go`, `PostgreSQL 16`, `SQL migrations`) covering forecasting, replay testing, trusted-anchor validation, migrations, timeouts, and graceful shutdown; accurate 3-stage inline-SVG diagram; zero private repo links, zero pilot/DisCo/regulator/user data; visible `TODO` for ownership sentence.
+- **Projects (`#projects`) restored to the Phase 0 proposed ordering (1–7, headliner decision still pending Richard's explicit approval):**
+  1. **PowerWatch (working product name: Yunnit)** — *Proposed headliner (pending approval).* Private-repository technical case study (`Go`, `PostgreSQL 16`, `SQL migrations`) covering forecasting, replay testing, trusted-anchor validation, migrations, timeouts, and graceful shutdown; accurate 3-stage inline-SVG diagram; zero private repo links, zero pilot/DisCo/regulator/user data; visible `TODO` for ownership sentence.
+  2. **EduFlow** — Google Classroom-style platform (`Go`, `PostgreSQL`, `Vanilla JavaScript`, `Railway`), multi-role auth, `"I built the application end-to-end."`, accurate 4-node inline-SVG architecture diagram, existing Railway URL (`https://school-platform-production-62be.up.railway.app/`) labeled **temporarily unavailable** due to expired Railway free trial (`Trial Ended`, `0/2` production services online — not a code failure), and visible `TODO` for repository URL.
   3. **Naija Stats API** — Go REST API (`In development`) with confirmed repo link `https://github.com/Sus-Nexus07/naija-stats-api`, CRUD functionality, accurate 3-node inline-SVG diagram showing file-based persistence (no unverified DB), and visible `TODO` for ownership sentence.
   4. **ScholarVerify** — Midnight blockchain scholarship eligibility checker (`React`, `Vite`, `Midnight Blockchain`, Midnight Builder Challenge); omits architecture diagram and ZK/smart-contract claims pending verification; visible `TODO`s for ownership scope and repo/demo links.
   5. **Open-Source Contributions (GrantFox)** — Lists the 7 GrantFox repositories without claiming merged PR counts or publishing the early proof strip; links to `https://github.com/Sus-Nexus07` with visible `TODO`s for individual PR verification.
@@ -29,10 +29,11 @@ Phase 2 populated all core portfolio sections in [index.html](file:///home/gamp/
 
 | File | Change | One-Line Purpose |
 | --- | --- | --- |
+| [base.css](file:///home/gamp/robodo/MY-PORTFOLIO/css/base.css) | Updated | Added `[hidden] { display: none !important; }` so Phase 3 progressive-enhancement controls stay hidden without JS. |
 | [layout.css](file:///home/gamp/robodo/MY-PORTFOLIO/css/layout.css) | Updated | Added responsive grids for hero split, featured/standard project cards, 4-column skills matrix, and 2-column about/contact layouts. |
 | [components.css](file:///home/gamp/robodo/MY-PORTFOLIO/css/components.css) | Updated | Styled `GET /richard 200 OK` trace panel, project cards, definition lists, inline-SVG architecture diagrams, `<details>` disclosure, and skills cards. |
-| [index.html](file:///home/gamp/robodo/MY-PORTFOLIO/index.html) | Updated | Built full semantic content for Hero, Projects (1–7), Skills, About/Background, Contact, and Footer with visible `TODO`s where data is pending. |
-| [DECISIONS.md](file:///home/gamp/robodo/MY-PORTFOLIO/reports/DECISIONS.md) | Updated | Logged Phase 2 decisions `D-008`, `D-009`, and `D-010`. |
+| [index.html](file:///home/gamp/robodo/MY-PORTFOLIO/index.html) | Updated | Built full semantic content for Hero, Projects (1–7 in restored Phase 0 proposed order), Skills, About/Background, Contact, Footer, and `hidden` Phase 3 control slots. |
+| [DECISIONS.md](file:///home/gamp/robodo/MY-PORTFOLIO/reports/DECISIONS.md) | Updated | Logged Phase 2 decisions `D-008`, `D-009`, `D-010`, and `D-011`. |
 | [REPORT-2.md](file:///home/gamp/robodo/MY-PORTFOLIO/reports/REPORT-2.md) | Created | Documented Phase 2 implementation, commands, checks, unresolved TODOs, hosting header differences, and interview defence Q&A. |
 
 ---
@@ -42,7 +43,8 @@ Phase 2 populated all core portfolio sections in [index.html](file:///home/gamp/
 1. **Exact Confirmed Skill Tiers (`D-008`):** Replaced the ungrouped Phase 1 chip list with Richard's confirmed `Strong`, `Working`, `Learning`, and `Secondary` cards using monospace labels and zero percentage bars.
 2. **Evidence-Scoped Architecture Diagrams (`D-009`):** Rendered inline SVGs strictly for EduFlow, PowerWatch, and Naija Stats API (explicitly showing `File-Based Persistence` instead of a DB for Naija Stats API), and withheld diagrams where implementations/boundaries are unverified (`ScholarVerify`, `Open-Source`, `FlyRank`, `Go Fundamentals`).
 3. **Zero-JS Progressive Disclosure & Pure-CSS Trace (`D-010`):** Used native `<details>`/`<summary>` for EduFlow/PowerWatch notes and CSS-only pulsing status indicator for the hero request trace so every section works cleanly with JavaScript disabled before Phase 3 enhancements.
-4. **Hosting Portability & Security Headers Note:** Kept all asset references relative (`css/...`) with zero host-specific routing or guessed domain metadata so the site deploys cleanly to either **Netlify** or **GitHub Pages**. *Platform difference:* Netlify serves custom HTTP response headers from `_headers` / `netlify.toml` (enabling server-enforced `CSP`, `frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and `HSTS`), whereas GitHub Pages does not serve `_headers` or custom HTTP security headers (relying on the HTML `<meta>` CSP tag plus GitHub Pages' platform TLS/HSTS).
+4. **Authoritative Phase 0 Specification & Restored Proposed Project Ordering (`D-011`):** Restored `1. PowerWatch (Yunnit)` (proposed headliner, pending Richard's explicit approval) and `2. EduFlow`, followed by `3. Naija Stats API`, `4. ScholarVerify`, `5. Open-source contributions`, `6. FlyRank / todo-crud-api`, and `7. Go fundamentals`. Kept `hidden` Phase 3 slots (`#palette-trigger`, `#theme-toggle`) in the header with `[hidden] { display: none !important; }` in `base.css` so no inert UI renders until Phase 3 JS initializes.
+5. **Hosting Portability & Security Headers Note:** Kept all asset references relative (`css/...`) with zero host-specific routing or guessed domain metadata so the site deploys cleanly to either **Netlify** or **GitHub Pages**. *Platform difference:* Netlify serves custom HTTP response headers from `_headers` / `netlify.toml` (enabling server-enforced `CSP`, `frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and `HSTS`), whereas GitHub Pages does not serve `_headers` or custom HTTP security headers (relying on the HTML `<meta>` CSP tag plus GitHub Pages' platform TLS/HSTS).
 
 ---
 
@@ -52,12 +54,12 @@ Phase 2 populated all core portfolio sections in [index.html](file:///home/gamp/
    - Command: Python validator checking `index.html` and `css/*.css`
    - Actual Output:
 ```text
-css/base.css: 152 lines, braces=22/22 (OK)
+css/base.css: 157 lines, braces=23/23 (OK)
 css/components.css: 564 lines, braces=75/75 (OK)
 css/layout.css: 154 lines, braces=27/27 (OK)
 css/tokens.css: 137 lines, braces=4/4 (OK)
 h1_count: 1
-headings: [1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 2, 3, 3]
+project_order: ['proj-powerwatch', 'proj-eduflow', 'proj-naijastats', 'proj-scholarverify', 'proj-opensource', 'proj-flyrank', 'proj-gofundamentals']
 heading_jumps: []
 missing_aria_refs: []
 inline_events: []
@@ -66,16 +68,9 @@ scripts: []
 svg_count: 3 details_count: 2
 ext_links_count: 6 bad_ext_links: []
 undefined_css_vars: []
-check powerwatch_public_repo_leak: False
-check merged_pr_count_claim: False
-check raw_email_in_html: False
-check phone_number_present: False
-check progress_bar_element: False
-check eduflow_railway_url_present: True
-check naijastats_repo_present: True
-check verbatim_bio_p1: True
-check verbatim_bio_p2: True
-check verbatim_bio_p3: True
+powerwatch_public_repo_leak: False
+merged_pr_count_claim: False
+raw_email_in_html: False
 ```
 
 *(Note: After writing `REPORT-2.md`, Phase 2 files will be committed locally and scanned with `gitleaks detect`.)*

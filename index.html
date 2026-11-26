@@ -31,6 +31,12 @@
           <li><a class="site-nav__link" href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <!-- Phase 3 progressive-enhancement controls (hidden until JS initializes) -->
+      <div class="cluster" data-js-controls hidden>
+        <button id="palette-trigger" class="btn btn--ghost" type="button" aria-haspopup="dialog" hidden>Command Palette</button>
+        <button id="theme-toggle" class="btn btn--ghost" type="button" aria-pressed="false" hidden>Theme</button>
+      </div>
     </div>
   </header>
 
@@ -91,15 +97,86 @@
         <header class="section__header">
           <p class="eyebrow">01 / Engineering Work</p>
           <h2 id="projects-heading">Projects &amp; Technical Case Studies</h2>
-          <p>Ordered from flagship full-stack and backend systems to supporting Go fundamentals. Missing URLs and unverified ownership details are marked as visible TODOs.</p>
+          <p>Ordered per the Phase 0 proposal (headliner decision pending Richard's approval). Missing URLs and unverified ownership details are marked as visible TODOs.</p>
         </header>
 
         <div class="projects-grid">
-          <!-- 1. EduFlow -->
+          <!-- 1. PowerWatch (Yunnit) — Proposed Headliner (pending approval) -->
+          <article class="project-card project-card--featured" aria-labelledby="proj-powerwatch">
+            <div class="project-card__header">
+              <div class="project-card__meta">
+                <span class="project-card__rank">01 / PROPOSED HEADLINER (PENDING APPROVAL)</span>
+                <span class="badge">Private repository</span>
+                <span class="badge badge--signal">Technical case study</span>
+              </div>
+              <h3 id="proj-powerwatch">PowerWatch (working product name: Yunnit)</h3>
+            </div>
+
+            <dl class="project-dl">
+              <div class="project-dl__row">
+                <dt>Problem</dt>
+                <dd>Prepaid electricity households in Nigeria need reliable balance burn-rate forecasting and timely low-balance alerts before power runs out unexpectedly.</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>What It Does</dt>
+                <dd>Backend prepaid electricity forecasting and low-balance alert engine built with Go and PostgreSQL 16 (documented here strictly as a non-sensitive technical case study).</dd>
+              </div>
+              <div class="project-dl__row">
+                <dt>My Contribution</dt>
+                <dd><span class="badge badge--warn">TODO: Confirm one-sentence ownership statement</span></dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="PowerWatch technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">PostgreSQL 16</li>
+              <li class="chip">SQL migrations</li>
+            </ul>
+
+            <div class="arch-diagram">
+              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="powerwatch-arch-title">
+                <title id="powerwatch-arch-title">PowerWatch backend case study architecture: Go service with forecasting, timeouts, and graceful shutdown paired with replay testing, trusted-anchor validation, and PostgreSQL 16 migrations</title>
+                <rect class="arch-node arch-node--accent" x="12" y="18" width="188" height="76" rx="6"></rect>
+                <text class="arch-label" x="106" y="46" text-anchor="middle">Go Core Service</text>
+                <text class="arch-sub" x="106" y="66" text-anchor="middle">Timeouts &amp; Graceful Shutdown</text>
+
+                <line class="arch-edge" x1="200" y1="56" x2="236" y2="56"></line>
+                <polygon class="arch-arrow" points="236,51 246,56 236,61"></polygon>
+
+                <rect class="arch-node" x="246" y="18" width="196" height="76" rx="6"></rect>
+                <text class="arch-label" x="344" y="46" text-anchor="middle">Forecast &amp; Validation</text>
+                <text class="arch-sub" x="344" y="66" text-anchor="middle">Anchor Checks &amp; Replay Tests</text>
+
+                <line class="arch-edge" x1="442" y1="56" x2="478" y2="56"></line>
+                <polygon class="arch-arrow" points="478,51 488,56 478,61"></polygon>
+
+                <rect class="arch-node arch-node--accent" x="488" y="18" width="140" height="76" rx="6"></rect>
+                <text class="arch-label" x="558" y="46" text-anchor="middle">PostgreSQL 16</text>
+                <text class="arch-sub" x="558" y="66" text-anchor="middle">Versioned Migrations</text>
+              </svg>
+            </div>
+
+            <details class="project-details">
+              <summary class="project-details__summary">Engineering practices covered</summary>
+              <div class="project-details__body">
+                <ul class="clean-list">
+                  <li><strong>Forecasting &amp; low-balance alerts:</strong> models remaining prepaid unit consumption to surface timely alerts.</li>
+                  <li><strong>Trusted-anchor validation &amp; replay testing:</strong> verifies incoming readings against trusted anchor points and replays historical sequences deterministically.</li>
+                  <li><strong>Operational reliability:</strong> schema changes managed through SQL migrations alongside explicit request timeouts and graceful server shutdown.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <span class="badge">Private repository — source code and URL not public</span>
+            </div>
+          </article>
+
+          <!-- 2. EduFlow -->
           <article class="project-card project-card--featured" aria-labelledby="proj-eduflow">
             <div class="project-card__header">
               <div class="project-card__meta">
-                <span class="project-card__rank">01 / FEATURED</span>
+                <span class="project-card__rank">02 / FEATURED</span>
                 <span class="badge badge--signal">Actively developed</span>
                 <span class="badge badge--warn">Deployment: Temporarily unavailable</span>
               </div>
@@ -168,77 +245,6 @@
             <div class="project-links">
               <a href="https://school-platform-production-62be.up.railway.app/" target="_blank" rel="noopener noreferrer">Existing Railway URL (Temporarily unavailable)</a>
               <span class="badge badge--warn">TODO: Confirm EduFlow repository URL</span>
-            </div>
-          </article>
-
-          <!-- 2. PowerWatch (Yunnit) -->
-          <article class="project-card project-card--featured" aria-labelledby="proj-powerwatch">
-            <div class="project-card__header">
-              <div class="project-card__meta">
-                <span class="project-card__rank">02 / CASE STUDY</span>
-                <span class="badge">Private repository</span>
-                <span class="badge badge--signal">Technical case study</span>
-              </div>
-              <h3 id="proj-powerwatch">PowerWatch (working product name: Yunnit)</h3>
-            </div>
-
-            <dl class="project-dl">
-              <div class="project-dl__row">
-                <dt>Problem</dt>
-                <dd>Prepaid electricity households in Nigeria need reliable balance burn-rate forecasting and timely low-balance alerts before power runs out unexpectedly.</dd>
-              </div>
-              <div class="project-dl__row">
-                <dt>What It Does</dt>
-                <dd>Backend prepaid electricity forecasting and low-balance alert engine built with Go and PostgreSQL 16 (documented here strictly as a non-sensitive technical case study).</dd>
-              </div>
-              <div class="project-dl__row">
-                <dt>My Contribution</dt>
-                <dd><span class="badge badge--warn">TODO: Confirm one-sentence ownership statement</span></dd>
-              </div>
-            </dl>
-
-            <ul class="chip-list" aria-label="PowerWatch technology stack">
-              <li class="chip">Go</li>
-              <li class="chip">PostgreSQL 16</li>
-              <li class="chip">SQL migrations</li>
-            </ul>
-
-            <div class="arch-diagram">
-              <svg class="arch-diagram__svg" viewBox="0 0 640 112" role="img" aria-labelledby="powerwatch-arch-title">
-                <title id="powerwatch-arch-title">PowerWatch backend case study architecture: Go service with forecasting, timeouts, and graceful shutdown paired with replay testing, trusted-anchor validation, and PostgreSQL 16 migrations</title>
-                <rect class="arch-node arch-node--accent" x="12" y="18" width="188" height="76" rx="6"></rect>
-                <text class="arch-label" x="106" y="46" text-anchor="middle">Go Core Service</text>
-                <text class="arch-sub" x="106" y="66" text-anchor="middle">Timeouts &amp; Graceful Shutdown</text>
-
-                <line class="arch-edge" x1="200" y1="56" x2="236" y2="56"></line>
-                <polygon class="arch-arrow" points="236,51 246,56 236,61"></polygon>
-
-                <rect class="arch-node" x="246" y="18" width="196" height="76" rx="6"></rect>
-                <text class="arch-label" x="344" y="46" text-anchor="middle">Forecast &amp; Validation</text>
-                <text class="arch-sub" x="344" y="66" text-anchor="middle">Anchor Checks &amp; Replay Tests</text>
-
-                <line class="arch-edge" x1="442" y1="56" x2="478" y2="56"></line>
-                <polygon class="arch-arrow" points="478,51 488,56 478,61"></polygon>
-
-                <rect class="arch-node arch-node--accent" x="488" y="18" width="140" height="76" rx="6"></rect>
-                <text class="arch-label" x="558" y="46" text-anchor="middle">PostgreSQL 16</text>
-                <text class="arch-sub" x="558" y="66" text-anchor="middle">Versioned Migrations</text>
-              </svg>
-            </div>
-
-            <details class="project-details">
-              <summary class="project-details__summary">Engineering practices covered</summary>
-              <div class="project-details__body">
-                <ul class="clean-list">
-                  <li><strong>Forecasting &amp; low-balance alerts:</strong> models remaining prepaid unit consumption to surface timely alerts.</li>
-                  <li><strong>Trusted-anchor validation &amp; replay testing:</strong> verifies incoming readings against trusted anchor points and replays historical sequences deterministically.</li>
-                  <li><strong>Operational reliability:</strong> schema changes managed through SQL migrations alongside explicit request timeouts and graceful server shutdown.</li>
-                </ul>
-              </div>
-            </details>
-
-            <div class="project-links">
-              <span class="badge">Private repository — source code and URL not public</span>
             </div>
           </article>
 

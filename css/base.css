@@ -137,6 +137,11 @@ main:focus {
   border: 0;
 }
 
+/* Guarantee HTML [hidden] stays hidden even on flex/grid buttons until Phase 3 JS unhides them */
+[hidden] {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
