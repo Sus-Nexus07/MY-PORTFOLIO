@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: Add Sitemap: https://<confirmed-production-domain>/sitemap.xml once hosting domain is confirmed
+# Pending: Add Sitemap: https://<confirmed-production-domain>/sitemap.xml once final hosted URL is confirmed
