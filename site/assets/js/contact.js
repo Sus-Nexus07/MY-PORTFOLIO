@@ -46,7 +46,7 @@ export function initContact() {
 
   if (linkEl) {
     linkEl.href = `mailto:${address}`;
-    linkEl.textContent = address;
+    linkEl.setAttribute('aria-label', `Send email to ${address}`);
     linkEl.hidden = false;
   }
 

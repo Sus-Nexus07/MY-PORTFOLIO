@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
   <title>404 — Page Not Found | Richard Pereama Obodo</title>
-  <script src="assets/js/theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
@@ -16,30 +16,19 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand-mark" href="./" aria-label="Richard Pereama Obodo home">
-        <span class="brand-mark__badge" aria-hidden="true">RO</span>
-        <span>Richard Pereama Obodo</span>
-      </a>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <section class="section section--hero" aria-labelledby="not-found-heading">
-      <div class="container stack-md">
-        <p class="eyebrow">HTTP 404 · Not Found</p>
-        <h1 id="not-found-heading">Page not found</h1>
-        <p class="hero__pitch">The requested path does not exist on this static portfolio.</p>
-        <div class="cluster">
-          <a class="btn btn--primary" href="./">Return to portfolio</a>
-        </div>
+  <main id="main" class="page-shell" tabindex="-1">
+    <section class="content-section" aria-labelledby="not-found-heading">
+      <span class="route-eyebrow" aria-hidden="true">GET /404 404 Not Found</span>
+      <h1 id="not-found-heading">Page not found</h1>
+      <p>The requested path does not exist on this portfolio.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="./">Return to portfolio</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container site-footer__inner">
+    <div class="site-footer__inner">
       <p class="site-footer__text">Richard Pereama Obodo · Lagos, Nigeria</p>
     </div>
   </footer>
