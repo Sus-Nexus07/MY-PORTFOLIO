@@ -2,6 +2,7 @@
  * Email assembly and copy-to-clipboard interaction.
  * Keeps the raw email address out of static HTML while preserving
  * the visible [at] / [dot] fallback when JavaScript is disabled.
+ * Wires both the hero/rail and #contact section controls uniformly.
  */
 
 const USER_PARTS = ['richie', 'obodo', '1738'];
@@ -37,16 +38,18 @@ async function copyTextSafely(value) {
   return true;
 }
 
-export function initContact() {
-  const address = getEmailAddress();
-  const fallbackEl = document.getElementById('email-fallback');
-  const linkEl = document.getElementById('email-link');
-  const copyBtn = document.getElementById('copy-email-btn');
-  const statusEl = document.getElementById('email-copy-status');
+function wireEmailGroup({ address, fallbackId, linkId, copyBtnId, statusId, showAddressOnLink }) {
+  const fallbackEl = document.getElementById(fallbackId);
+  const linkEl = document.getElementById(linkId);
+  const copyBtn = document.getElementById(copyBtnId);
+  const statusEl = document.getElementById(statusId);
 
   if (linkEl) {
     linkEl.href = `mailto:${address}`;
     linkEl.setAttribute('aria-label', `Send email to ${address}`);
+    if (showAddressOnLink) {
+      linkEl.textContent = address;
+    }
     linkEl.hidden = false;
   }
 
@@ -60,23 +63,39 @@ export function initContact() {
     }
   };
 
-  const copyEmail = async () => {
-    try {
-      await copyTextSafely(address);
-      announce(`Copied ${address} to clipboard.`);
-      return true;
-    } catch {
-      announce(`Clipboard unavailable — use ${address} directly.`);
-      return false;
-    }
-  };
-
   if (copyBtn) {
     copyBtn.hidden = false;
-    copyBtn.addEventListener('click', () => {
-      void copyEmail();
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await copyTextSafely(address);
+        announce(`Copied ${address} to clipboard.`);
+      } catch {
+        announce(`Clipboard unavailable — use ${address} directly.`);
+      }
     });
   }
+}
 
-  return { copyEmail, address };
+export function initContact() {
+  const address = getEmailAddress();
+
+  wireEmailGroup({
+    address,
+    fallbackId: 'email-fallback',
+    linkId: 'email-link',
+    copyBtnId: 'copy-email-btn',
+    statusId: 'email-copy-status',
+    showAddressOnLink: false,
+  });
+
+  wireEmailGroup({
+    address,
+    fallbackId: 'contact-email-fallback',
+    linkId: 'contact-email-link',
+    copyBtnId: 'contact-copy-btn',
+    statusId: 'contact-copy-status',
+    showAddressOnLink: true,
+  });
+
+  return { address };
 }

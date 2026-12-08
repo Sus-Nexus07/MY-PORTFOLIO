@@ -1,7 +1,7 @@
 /*
  * Responsive Two-Column Layout Shell
  * Mobile-first single column (<1024px) -> Centered 1200px split (>=1024px).
- * Short-viewport safeguard: rail becomes non-sticky below 760px height (A2).
+ * Sticky rail rule (F4): sticky ONLY when viewport height >= 880px (831px max rail + 48px clearance).
  */
 
 .mobile-bar {
@@ -53,6 +53,12 @@
   flex-direction: column;
   gap: var(--space-4);
   padding-top: var(--space-2);
+  scroll-margin-top: calc(var(--mobile-bar-height) + var(--space-3));
+}
+
+.project-card,
+.case-details {
+  scroll-margin-top: calc(var(--mobile-bar-height) + var(--space-3));
 }
 
 .prose-stack {
@@ -66,6 +72,12 @@
   margin-inline: auto;
   padding-block: var(--space-5);
   border-top: 1px solid var(--border);
+}
+
+.not-found-shell {
+  width: min(100% - var(--space-4), var(--content-max));
+  margin-inline: auto;
+  padding-block: var(--space-7);
 }
 
 @media (min-width: 48rem) {
@@ -87,25 +99,10 @@
     gap: clamp(2.5rem, 5vw, 5.5rem);
     align-items: start;
     padding-top: 0;
-    padding-bottom: 0;
+    padding-bottom: var(--space-7);
   }
 
-  .site-rail {
-    position: sticky;
-    top: 0;
-    min-height: 100vh;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: clamp(2rem, 5vh, 4rem);
-  }
-
-  .main-content {
-    padding-block: clamp(2.25rem, 5.5vh, 4.25rem);
-  }
-}
-
-/* Amendment A2: Short desktop viewports (<= 760px tall, e.g. 1280x720) */
-@media (min-width: 64rem) and (max-height: 47.5rem) {
+  /* Static by default on desktop viewports shorter than 880px so nothing ever clips */
   .site-rail {
     position: static;
     min-height: auto;
@@ -115,6 +112,18 @@
   }
 
   .main-content {
-    padding-block: var(--space-5);
+    padding-block: clamp(2.25rem, 5.5vh, 4.25rem);
+  }
+}
+
+/* Sticky ONLY when viewport height >= tallest measured rail (831px) + 48px = 879px (~55rem) */
+@media (min-width: 64rem) and (min-height: 55rem) {
+  .site-rail {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: clamp(2.5rem, 5vh, 4rem);
   }
 }
