@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Pending: Add Sitemap: https://<confirmed-production-domain>/sitemap.xml once final hosted URL is confirmed

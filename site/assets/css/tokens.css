@@ -1,0 +1,98 @@
+/*
+ * Design Tokens & Self-Hosted Font Faces
+ * Palette: dark-first editorial obsidian + single warm amber accent.
+ * Green (#5BD68C) is reserved strictly for the live status indicator dot.
+ */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core Surfaces & Borders */
+  --bg: #0b0c0f;
+  --surface: #12141a;
+  --surface-raised: #181b23;
+  --border: #23262f;
+  --border-strong: #343947;
+
+  /* Typography Ink Hierarchy */
+  --text: #e8e6e1;
+  --text-secondary: #c4c6ce;
+  --muted: #8b909c;
+
+  /* Warm Accent (Interactive States & Primary CTA) */
+  --accent: #e8a94b;
+  --accent-hover: #f2b75e;
+  --accent-subtle: rgba(232, 169, 75, 0.12);
+  --on-accent: #0b0c0f;
+
+  /* Status Indicator Only */
+  --status: #5bd68c;
+  --status-ring: rgba(91, 214, 140, 0.2);
+
+  /* Font Stacks */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Modular Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(2.35rem, 4.4vw, 2.95rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-normal: 1.65;
+
+  /* 8px Spacing Scale (4px half-step) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 1rem;     /* 16px */
+  --space-4: 1.5rem;   /* 24px */
+  --space-5: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --space-7: 4rem;     /* 64px */
+  --space-8: 6rem;     /* 96px */
+
+  /* Layout Dimensions (Amendments A1 & A5) */
+  --container-max: 75rem;     /* 1200px */
+  --rail-width: clamp(22.5rem, 29vw, 23.75rem); /* 360px - 380px */
+  --content-max: 42.5rem;     /* 680px */
+  --mobile-bar-height: 3.5rem; /* 56px */
+  --measure: 60ch;
+  --tap-min: 44px;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 160ms var(--ease-out);
+}

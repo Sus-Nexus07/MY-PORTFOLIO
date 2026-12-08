@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Richard Pereama Obodo — Full-Stack Software Developer (backend-focused) in Lagos, Nigeria. Building backend systems in Go and PostgreSQL.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:title" content="Richard Pereama Obodo — Full-Stack Software Developer">
+  <meta property="og:description" content="Backend-focused Full-Stack Software Developer in Lagos, Nigeria. I build backend systems in Go and PostgreSQL.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@Ricchgold1738">
+  <meta name="twitter:title" content="Richard Pereama Obodo — Full-Stack Software Developer">
+  <meta name="twitter:description" content="Backend-focused Full-Stack Software Developer in Lagos, Nigeria. Go, PostgreSQL, TypeScript, and JavaScript.">
+  <title>Richard Pereama Obodo — Full-Stack Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="preload" href="assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Richard Pereama Obodo",
+    "jobTitle": "Full-Stack Software Developer",
+    "description": "Backend-focused Full-Stack Software Developer in Lagos, Nigeria building backend systems in Go and PostgreSQL.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lagos",
+      "addressCountry": "NG"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Delta State College of Education, Mosogar (affiliated with Delta State University, Abraka)"
+    },
+    "sameAs": [
+      "https://github.com/Sus-Nexus07",
+      "https://www.linkedin.com/in/richard-obodo-9195723b4/",
+      "https://x.com/Ricchgold1738"
+    ],
+    "knowsAbout": [
+      "Go",
+      "PostgreSQL",
+      "Python",
+      "FastAPI",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "SQL migrations",
+      "Git",
+      "GitHub"
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky mobile bar: brand + status only (Amendment A3) -->
+  <div class="mobile-bar" role="region" aria-label="Status bar">
+    <div class="mobile-bar__inner">
+      <a class="mobile-bar__brand" href="#top">Richard P. Obodo</a>
+      <span class="mobile-bar__status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>200 OK</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-rail">
+      <div class="rail-top">
+        <img
+          class="rail-portrait"
+          src="assets/img/richard.webp"
+          width="72"
+          height="72"
+          alt="Portrait of Richard Obodo"
+          fetchpriority="high"
+        >
+        <h1 class="rail-name">
+          <span class="rail-name__line">Richard Pereama</span>
+          <span class="rail-name__line">Obodo</span>
+        </h1>
+        <p class="rail-role">Full-Stack Software Developer</p>
+        <p class="rail-subtitle">
+          <span class="rail-subtitle__lead">Backend-focused</span>
+          <span>Go, PostgreSQL, TypeScript, JavaScript</span>
+        </p>
+        <p class="rail-pitch">I build backend systems in Go and PostgreSQL.</p>
+        <p class="status-line status-line--desktop">
+          <span class="status-dot" aria-hidden="true"></span>
+          <code>GET /richard 200 OK</code>
+        </p>
+      </div>
+
+      <nav class="rail-nav" aria-label="Primary navigation">
+        <ul class="rail-nav__list">
+          <li><a class="rail-nav__link" href="#about" aria-current="location">About</a></li>
+          <li><a class="rail-nav__link" href="#projects">Projects</a></li>
+          <li><a class="rail-nav__link" href="#open-source">Open Source</a></li>
+          <li><a class="rail-nav__link" href="#skills">Skills</a></li>
+          <li><a class="rail-nav__link" href="#journey">Journey</a></li>
+          <li><a class="rail-nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="rail-bottom">
+        <div class="hero-actions">
+          <button id="copy-email-btn" class="btn btn--primary" type="button" hidden>Copy email</button>
+          <a id="email-link" class="btn btn--ghost" href="#contact" hidden>Email</a>
+        </div>
+        <p id="email-fallback" class="email-fallback">richieobodo1738 [at] gmail [dot] com</p>
+        <p id="email-copy-status" class="status-note" role="status" aria-live="polite"></p>
+
+        <ul class="social-list" aria-label="External developer profiles">
+          <li>
+            <a class="social-link" href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://www.linkedin.com/in/richard-obodo-9195723b4/" target="_blank" rel="noopener noreferrer">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://x.com/Ricchgold1738" target="_blank" rel="noopener noreferrer">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>X</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <section id="about" class="content-section" aria-labelledby="about-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /about</span>
+          <h2 id="about-heading">About</h2>
+        </div>
+
+        <div class="prose-stack about-prose">
+          <p>I'm Richard Pereama Obodo, a Full-Stack Software Developer passionate about building practical software that solves real-world problems. I work across backend and web development, with an interest in Go, TypeScript, JavaScript, PostgreSQL, and designing reliable software systems.</p>
+          <p>My journey into technology is shaped by a background in Human Kinetics and Health Education, alongside continuous learning through programmes such as Stanford Code in Place and Learn2Earn.</p>
+          <p>I enjoy turning ideas into functional products, exploring system design, and continuously improving how I build, test, and maintain software.</p>
+        </div>
+
+        <div class="about-meta">
+          <span>Lagos, Nigeria</span>
+          <span>B.Sc. Human Kinetics &amp; Health Education (<span class="nowrap">2019–2024</span>)</span>
+        </div>
+      </section>
+
+      <section id="projects" class="content-section" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /projects</span>
+          <h2 id="projects-heading">Projects</h2>
+          <p class="section-lead">Backend systems, hackathon contributions, and API projects ordered by scope.</p>
+        </div>
+
+        <div class="projects-list">
+          <!-- 01. EduFlow -->
+          <article class="project-card" data-reveal aria-labelledby="proj-eduflow">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">01 / CASE STUDY</span>
+                <div class="project-card__badges">
+                  <span class="badge">Offline</span>
+                </div>
+              </div>
+              <h3 id="proj-eduflow" class="project-card__title">EduFlow</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="EduFlow architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="eduflow-svg-title">
+                  <title id="eduflow-svg-title">EduFlow architecture: Browser (Vanilla JS) to Go API (JWT and RBAC) to PostgreSQL on Railway (Trial ended)</title>
+                  <rect class="arch-node" x="4" y="8" width="118" height="42" rx="5"/>
+                  <text class="arch-label" x="63" y="26" text-anchor="middle">Browser</text>
+                  <text class="arch-sub" x="63" y="40" text-anchor="middle">Vanilla JS</text>
+
+                  <line class="arch-edge" x1="122" y1="29" x2="142" y2="29"/>
+                  <polygon class="arch-arrow" points="142,25 150,29 142,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="150" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="222" y="26" text-anchor="middle">Go Backend API</text>
+                  <text class="arch-sub" x="222" y="40" text-anchor="middle">JWT &amp; 3-Role Auth</text>
+
+                  <line class="arch-edge" x1="294" y1="29" x2="314" y2="29"/>
+                  <polygon class="arch-arrow" points="314,25 322,29 314,33"/>
+
+                  <rect class="arch-node" x="322" y="8" width="106" height="42" rx="5"/>
+                  <text class="arch-label" x="375" y="26" text-anchor="middle">PostgreSQL</text>
+                  <text class="arch-sub" x="375" y="40" text-anchor="middle">Enrolment &amp; Data</text>
+
+                  <line class="arch-edge" x1="428" y1="29" x2="448" y2="29"/>
+                  <polygon class="arch-arrow" points="448,25 456,29 448,33"/>
+
+                  <rect class="arch-node" x="456" y="8" width="100" height="42" rx="5"/>
+                  <text class="arch-label" x="506" y="26" text-anchor="middle">Railway</text>
+                  <text class="arch-sub" x="506" y="40" text-anchor="middle">Trial ended</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Schools and classes need structured access control across distinct roles for managing coursework and classroom workflows.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>End-to-end learning management platform built with Go, PostgreSQL, and vanilla JavaScript featuring JWT authentication across three roles, backend authorization, and ownership and enrolment checks.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="EduFlow technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">JWT</li>
+              <li class="chip">Railway</li>
+            </ul>
+
+            <details class="case-details">
+              <summary class="case-details__summary">Deployment status &amp; planned roadmap</summary>
+              <div class="case-details__body">
+                <ul class="case-list">
+                  <li><strong>Hosting status:</strong> The prior Railway deployment is temporarily offline because the hosting trial expired (not a code failure).</li>
+                  <li><strong>Planned roadmap:</strong> Cloudinary file uploads, real email delivery once a verified domain exists, and a security hardening pass.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- 02. VoterVoice Naija -->
+          <article class="project-card project-card--featured" data-reveal aria-labelledby="proj-votervoice">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">02 / FEATURED</span>
+                <div class="project-card__badges">
+                  <span class="badge badge--accent">Featured</span>
+                  <span class="badge">AI4Elections Finalist</span>
+                </div>
+              </div>
+              <h3 id="proj-votervoice" class="project-card__title">VoterVoice Naija</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="VoterVoice Naija architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="votervoice-svg-title">
+                  <title id="votervoice-svg-title">VoterVoice Naija architecture: USSD Gateway to FastAPI /api/ussd to Session, Retrieval and Privacy Checks</title>
+                  <rect class="arch-node" x="8" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="80" y="26" text-anchor="middle">USSD Gateway</text>
+                  <text class="arch-sub" x="80" y="40" text-anchor="middle">Low-Bandwidth Input</text>
+
+                  <line class="arch-edge" x1="152" y1="29" x2="184" y2="29"/>
+                  <polygon class="arch-arrow" points="184,25 192,29 184,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="192" y="8" width="164" height="42" rx="5"/>
+                  <text class="arch-label" x="274" y="26" text-anchor="middle">FastAPI /api/ussd</text>
+                  <text class="arch-sub" x="274" y="40" text-anchor="middle">Session &amp; Intent</text>
+
+                  <line class="arch-edge" x1="356" y1="29" x2="388" y2="29"/>
+                  <polygon class="arch-arrow" points="388,25 396,29 388,33"/>
+
+                  <rect class="arch-node" x="396" y="8" width="156" height="42" rx="5"/>
+                  <text class="arch-label" x="474" y="26" text-anchor="middle">Retrieval &amp; Tests</text>
+                  <text class="arch-sub" x="474" y="40" text-anchor="middle">Privacy Safeguards</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Civic and election information needs accessible, multilingual delivery over low-bandwidth USSD channels.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>As Backend Contributor and Technical Quality Gate on Team Zeniva (AI4Elections Hackathon finalist, Inclusive &amp; Multilingual Civic Technology track), I extended and improved an existing teammate's <code>/api/ussd</code> implementation in Python and FastAPI—contributing to session logic, retrieval, privacy safeguards, automated testing, and documentation.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="VoterVoice Naija technology stack">
+              <li class="chip">Python</li>
+              <li class="chip">FastAPI</li>
+              <li class="chip">USSD</li>
+              <li class="chip">Automated Tests</li>
+            </ul>
+
+            <details class="case-details">
+              <summary class="case-details__summary">Role scope &amp; verification standard</summary>
+              <div class="case-details__body">
+                <ul class="case-list">
+                  <li><strong>Individual vs. team scope:</strong> My work extended an existing teammate's <code>/api/ussd</code> endpoint rather than building the entire team product from scratch.</li>
+                  <li><strong>Quality gate principle:</strong> "Nothing is trusted on its description alone"—reviewed pull-request claims directly against code and checked legal claims against authoritative legislation.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- 03. Yunnit -->
+          <article class="project-card" data-reveal aria-labelledby="proj-yunnit">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">03 / CASE STUDY</span>
+                <div class="project-card__badges">
+                  <span class="badge">In development</span>
+                  <span class="badge">Private</span>
+                </div>
+              </div>
+              <h3 id="proj-yunnit" class="project-card__title">Yunnit</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="Yunnit architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="yunnit-svg-title">
+                  <title id="yunnit-svg-title">Yunnit architecture: Meter Readings to Go Core (Trusted-Anchor Validation and Replay Testing) to PostgreSQL (SQL Migrations)</title>
+                  <rect class="arch-node" x="8" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="80" y="26" text-anchor="middle">Meter Readings</text>
+                  <text class="arch-sub" x="80" y="40" text-anchor="middle">Anchor Inputs</text>
+
+                  <line class="arch-edge" x1="152" y1="29" x2="184" y2="29"/>
+                  <polygon class="arch-arrow" points="184,25 192,29 184,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="192" y="8" width="176" height="42" rx="5"/>
+                  <text class="arch-label" x="280" y="26" text-anchor="middle">Go Core &amp; Replay</text>
+                  <text class="arch-sub" x="280" y="40" text-anchor="middle">Timeouts &amp; Shutdown</text>
+
+                  <line class="arch-edge" x1="368" y1="29" x2="400" y2="29"/>
+                  <polygon class="arch-arrow" points="400,25 408,29 400,33"/>
+
+                  <rect class="arch-node" x="408" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="480" y="26" text-anchor="middle">PostgreSQL</text>
+                  <text class="arch-sub" x="480" y="40" text-anchor="middle">SQL Migrations</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Prepaid electricity households need reliable consumption history and depletion forecasts without noisy inputs corrupting low-balance alerts.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>Backend service in Go and PostgreSQL implementing trusted-anchor validation, replay testing, SQL migrations, explicit HTTP and database timeouts, and graceful shutdown.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Yunnit technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">SQL Migrations</li>
+            </ul>
+
+            <details class="case-details">
+              <summary class="case-details__summary">Engineering decisions &amp; planned roadmap</summary>
+              <div class="case-details__body">
+                <ul class="case-list">
+                  <li><strong>Trusted-anchor validation:</strong> Only verified readings and confirmed-empty points act as anchors, preventing incorrect readings from distorting consumption history and depletion forecasts.</li>
+                  <li><strong>Replay testing:</strong> Feeds historical readings and events through the forecasting logic to verify consistency and catch regressions.</li>
+                  <li><strong>Planned (not yet implemented):</strong> Forecast improvements, expanded automated tests, user dashboard, richer alerts, and direct electricity-token recharging within the app.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <span class="muted-note">Private repository — technical case study only</span>
+            </div>
+          </article>
+
+          <!-- 04. ScholarVerify -->
+          <article class="project-card" data-reveal aria-labelledby="proj-scholarverify">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">04 / CHALLENGE</span>
+                <div class="project-card__badges">
+                  <span class="badge">Midnight Builder Challenge</span>
+                  <span class="badge badge--accent">Live Demo</span>
+                </div>
+              </div>
+              <h3 id="proj-scholarverify" class="project-card__title">ScholarVerify</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="ScholarVerify architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="scholarverify-svg-title">
+                  <title id="scholarverify-svg-title">ScholarVerify architecture: React and Vite UI (Local Income Input) to Midnight Wallet (Proof and Submit Tx) to Preprod Contract (eligible Boolean Only)</title>
+                  <rect class="arch-node" x="8" y="8" width="152" height="42" rx="5"/>
+                  <text class="arch-label" x="84" y="26" text-anchor="middle">React + Vite UI</text>
+                  <text class="arch-sub" x="84" y="40" text-anchor="middle">Local Income Input</text>
+
+                  <line class="arch-edge" x1="160" y1="29" x2="192" y2="29"/>
+                  <polygon class="arch-arrow" points="192,25 200,29 192,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="200" y="8" width="160" height="42" rx="5"/>
+                  <text class="arch-label" x="280" y="26" text-anchor="middle">Midnight Wallet</text>
+                  <text class="arch-sub" x="280" y="40" text-anchor="middle">Proof &amp; Submit Tx</text>
+
+                  <line class="arch-edge" x1="360" y1="29" x2="392" y2="29"/>
+                  <polygon class="arch-arrow" points="392,25 400,29 392,33"/>
+
+                  <rect class="arch-node" x="400" y="8" width="152" height="42" rx="5"/>
+                  <text class="arch-label" x="476" y="26" text-anchor="middle">Preprod Contract</text>
+                  <text class="arch-sub" x="476" y="40" text-anchor="middle">eligible Boolean Only</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Scholarship and grant applications typically ask applicants to disclose sensitive financial figures to prove they meet income criteria.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>Built for the Midnight Builder Challenge (Level 1 contract &amp; Level 2 web submission) with a React, TypeScript, and Vite frontend connected to a Midnight wallet on Preprod, pairing client-side private income state with a Compact <code>checkEligibility</code> circuit so only the boolean <code>eligible</code> result and <code>programId</code> are disclosed on-chain.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="ScholarVerify technology stack">
+              <li class="chip">React</li>
+              <li class="chip">Vite</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">Midnight</li>
+              <li class="chip">Compact</li>
+            </ul>
+
+            <details class="case-details">
+              <summary class="case-details__summary">Implementation details &amp; planned scope</summary>
+              <div class="case-details__body">
+                <ul class="case-list">
+                  <li><strong>React &amp; Vite frontend:</strong> Connects via the Midnight DApp Connector API (<code>WalletCard</code>), supports contract deployment (<code>DeployContract</code>) and proving/calling <code>checkEligibility</code> (<code>CircuitCall</code>), and polls the public indexer until state updates reflect the transaction.</li>
+                  <li><strong>Compact contract:</strong> Evaluates <code>income &lt;= threshold</code> using private witness <code>getIncome()</code> while exposing only <code>eligible</code> and <code>programId</code> on ledger state.</li>
+                  <li><strong>Planned (not yet implemented):</strong> Academic credential verification and multi-criteria proofs per program.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="inline-link" href="https://github.com/Sus-Nexus07/scholar-verify" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+              <a class="inline-link" href="https://scholar-verify.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo (Preprod) ↗</a>
+            </div>
+          </article>
+
+          <!-- 05. Naija Stats API -->
+          <article class="project-card" data-reveal aria-labelledby="proj-naijastats">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">05 / API</span>
+                <div class="project-card__badges">
+                  <span class="badge">In development</span>
+                </div>
+              </div>
+              <h3 id="proj-naijastats" class="project-card__title">Naija Stats API</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="Naija Stats API architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="naijastats-svg-title">
+                  <title id="naijastats-svg-title">Naija Stats API architecture: HTTP Client to Go net/http JSON API (GET and POST) to File-Based Persistence</title>
+                  <rect class="arch-node" x="8" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="80" y="26" text-anchor="middle">HTTP Client</text>
+                  <text class="arch-sub" x="80" y="40" text-anchor="middle">JSON Requests</text>
+
+                  <line class="arch-edge" x1="152" y1="29" x2="184" y2="29"/>
+                  <polygon class="arch-arrow" points="184,25 192,29 184,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="192" y="8" width="168" height="42" rx="5"/>
+                  <text class="arch-label" x="276" y="26" text-anchor="middle">Go net/http API</text>
+                  <text class="arch-sub" x="276" y="40" text-anchor="middle">GET &amp; POST Routes</text>
+
+                  <line class="arch-edge" x1="360" y1="29" x2="392" y2="29"/>
+                  <polygon class="arch-arrow" points="392,25 400,29 392,33"/>
+
+                  <rect class="arch-node" x="400" y="8" width="152" height="42" rx="5"/>
+                  <text class="arch-label" x="476" y="26" text-anchor="middle">File Storage</text>
+                  <text class="arch-sub" x="476" y="40" text-anchor="middle">File-Based JSON</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Sports applications need structured HTTP endpoints for Nigerian football team and player records.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>Go REST API built with standard-library <code>net/http</code> and JSON, exposing <code>GET</code> and <code>POST</code> functionality backed by file-based persistence.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Naija Stats API technology stack">
+              <li class="chip">Go</li>
+              <li class="chip">net/http</li>
+              <li class="chip">JSON</li>
+              <li class="chip">File Persistence</li>
+            </ul>
+
+            <details class="case-details">
+              <summary class="case-details__summary">Storage trade-off &amp; planned roadmap</summary>
+              <div class="case-details__body">
+                <ul class="case-list">
+                  <li><strong>Why file persistence first:</strong> Chosen deliberately to practice Go CRUD operations and standard-library HTTP handling before introducing database complexity.</li>
+                  <li><strong>Planned (not yet implemented):</strong> PostgreSQL, authentication and authorization, search/filtering, pagination, team update/delete routes, player lookup by ID, Docker, and Swagger documentation.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="inline-link" href="https://github.com/Sus-Nexus07/naija-stats-api" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            </div>
+          </article>
+
+          <!-- 06. Task API -->
+          <article class="project-card" data-reveal aria-labelledby="proj-taskapi">
+            <div class="project-card__header">
+              <div class="project-card__top">
+                <span class="project-card__rank">06 / ASSIGNMENT</span>
+                <div class="project-card__badges">
+                  <span class="badge">FlyRank Assignment</span>
+                  <span class="badge">Learning</span>
+                </div>
+              </div>
+              <h3 id="proj-taskapi" class="project-card__title">Task API</h3>
+            </div>
+
+            <div class="arch-block">
+              <div class="arch-strip" tabindex="0" role="region" aria-label="Task API architecture diagram">
+                <svg class="arch-strip__svg" viewBox="0 0 560 58" role="img" focusable="false" aria-labelledby="taskapi-svg-title">
+                  <title id="taskapi-svg-title">Task API architecture: HTTP Client to Node.js/Express CRUD Routes (Validation and Swagger) to In-Memory Store</title>
+                  <rect class="arch-node" x="8" y="8" width="144" height="42" rx="5"/>
+                  <text class="arch-label" x="80" y="26" text-anchor="middle">HTTP Client</text>
+                  <text class="arch-sub" x="80" y="40" text-anchor="middle">CRUD Requests</text>
+
+                  <line class="arch-edge" x1="152" y1="29" x2="184" y2="29"/>
+                  <polygon class="arch-arrow" points="184,25 192,29 184,33"/>
+
+                  <rect class="arch-node arch-node--accent" x="192" y="8" width="168" height="42" rx="5"/>
+                  <text class="arch-label" x="276" y="26" text-anchor="middle">Express &amp; Swagger</text>
+                  <text class="arch-sub" x="276" y="40" text-anchor="middle">4 CRUD Ops &amp; Validation</text>
+
+                  <line class="arch-edge" x1="360" y1="29" x2="392" y2="29"/>
+                  <polygon class="arch-arrow" points="392,25 400,29 392,33"/>
+
+                  <rect class="arch-node" x="400" y="8" width="152" height="42" rx="5"/>
+                  <text class="arch-label" x="476" y="26" text-anchor="middle">Memory Store</text>
+                  <text class="arch-sub" x="476" y="40" text-anchor="middle">In-Memory Array</text>
+                </svg>
+              </div>
+              <p class="arch-strip__hint" aria-hidden="true">Scroll diagram horizontally →</p>
+            </div>
+
+            <dl class="case-dl">
+              <div class="case-dl__row">
+                <dt>Problem</dt>
+                <dd>Practice clean REST routing, request validation, and interactive endpoint documentation for task resources.</dd>
+              </div>
+              <div class="case-dl__row">
+                <dt>What I built</dt>
+                <dd>FlyRank internship assignment (not formal employment) built with JavaScript, Node.js, Express, and Swagger, implementing four CRUD operations with input validation and in-memory storage.</dd>
+              </div>
+            </dl>
+
+            <ul class="chip-list" aria-label="Task API technology stack">
+              <li class="chip">JavaScript</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Express</li>
+              <li class="chip">Swagger</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="open-source" class="content-section" aria-labelledby="oss-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /open-source</span>
+          <h2 id="oss-heading">Open Source</h2>
+          <p class="section-lead">External repository contributions through GrantFox bounties and public pull requests.</p>
+        </div>
+
+        <div class="panel-card" data-reveal>
+          <p>Repositories I have contributed to across external codebases:</p>
+          <ul class="repo-grid" aria-label="External repositories contributed to">
+            <li class="repo-item">tributary-protocol</li>
+            <li class="repo-item">farmledge-labs-platform</li>
+            <li class="repo-item">synapse-web</li>
+            <li class="repo-item">Talenttrust-Frontend</li>
+            <li class="repo-item">scout-off-backend</li>
+            <li class="repo-item">Adamantine-guild</li>
+            <li class="repo-item">IoT-Billing-Service</li>
+          </ul>
+          <div class="project-links">
+            <a class="inline-link" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3ASus-Nexus07+-user%3ASus-Nexus07&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">View merged pull requests on GitHub ↗</a>
+            <a class="inline-link" href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">GitHub Profile (@Sus-Nexus07) ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="content-section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /skills</span>
+          <h2 id="skills-heading">Skills</h2>
+          <p class="section-lead">Grouped by working depth, with Go as my primary backend focus.</p>
+        </div>
+
+        <div class="skills-groups">
+          <article class="skill-group" data-reveal aria-labelledby="skill-primary">
+            <div class="skill-group__head">
+              <h3 id="skill-primary" class="skill-group__title">Primary Focus</h3>
+              <span class="badge badge--accent">Core</span>
+            </div>
+            <ul class="chip-list">
+              <li class="chip chip--primary">Go</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" data-reveal aria-labelledby="skill-working">
+            <div class="skill-group__head">
+              <h3 id="skill-working" class="skill-group__title">Backend, Web &amp; Tooling</h3>
+              <span class="badge">Working</span>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">SQL migrations</li>
+              <li class="chip">Python</li>
+              <li class="chip">FastAPI</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Express</li>
+              <li class="chip">REST APIs</li>
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" data-reveal aria-labelledby="skill-learning">
+            <div class="skill-group__head">
+              <h3 id="skill-learning" class="skill-group__title">Currently Learning</h3>
+              <span class="badge">Learning</span>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Docker</li>
+              <li class="chip">Rust</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="journey" class="content-section" aria-labelledby="journey-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /journey</span>
+          <h2 id="journey-heading">Journey</h2>
+        </div>
+
+        <ol class="journey-list">
+          <li class="journey-item" data-reveal>
+            <span class="journey-item__label">Hackathon Finalist</span>
+            <h3 class="journey-item__title">AI4Elections Hackathon — Team Zeniva</h3>
+            <p class="journey-item__meta">Finalist in the Inclusive &amp; Multilingual Civic Technology track (VoterVoice Naija); Backend Contributor and Technical Quality Gate.</p>
+          </li>
+          <li class="journey-item" data-reveal>
+            <span class="journey-item__label">Fellowship</span>
+            <h3 class="journey-item__title">Learn2Earn NG Fellowship</h3>
+            <p class="journey-item__meta">Structured software engineering learning programme.</p>
+          </li>
+          <li class="journey-item" data-reveal>
+            <span class="journey-item__label">Programme</span>
+            <h3 class="journey-item__title">Stanford Code in Place</h3>
+            <p class="journey-item__meta">Foundational programming and problem-solving coursework.</p>
+          </li>
+          <li class="journey-item" data-reveal>
+            <span class="journey-item__label">Internship Assignment</span>
+            <h3 class="journey-item__title">FlyRank Track — Task API</h3>
+            <p class="journey-item__meta">REST CRUD assignment in Node.js, Express, and Swagger (assignment track, not formal employment).</p>
+          </li>
+          <li class="journey-item" data-reveal>
+            <span class="journey-item__label"><span class="nowrap">2019–2024</span></span>
+            <h3 class="journey-item__title">B.Sc. Human Kinetics and Health Education</h3>
+            <p class="journey-item__meta">Delta State College of Education, Mosogar (affiliated with Delta State University, Abraka).</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact" class="content-section" aria-labelledby="contact-heading">
+        <div class="section-header">
+          <span class="route-eyebrow" aria-hidden="true">GET /contact</span>
+          <h2 id="contact-heading">Contact</h2>
+          <p class="section-lead">Based in Lagos, Nigeria. Open to backend-focused and full-stack software engineering internships.</p>
+        </div>
+
+        <div class="panel-card" data-reveal>
+          <p id="contact-email-fallback" class="email-fallback">Email: <code>richieobodo1738 [at] gmail [dot] com</code></p>
+          <div class="contact-actions">
+            <a id="contact-email-link" class="btn btn--primary" href="#contact" hidden>Email</a>
+            <button id="contact-copy-btn" class="btn btn--ghost" type="button" hidden>Copy email</button>
+          </div>
+          <p id="contact-copy-status" class="status-note" role="status" aria-live="polite"></p>
+
+          <ul class="contact-links" aria-label="Contact and developer profiles">
+            <li><a href="https://github.com/Sus-Nexus07" target="_blank" rel="noopener noreferrer">GitHub (@Sus-Nexus07) ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/richard-obodo-9195723b4/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://x.com/Ricchgold1738" target="_blank" rel="noopener noreferrer">X (@Ricchgold1738) ↗</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__text">Richard Pereama Obodo · Lagos, Nigeria</p>
+      <a class="site-footer__top" href="#top">Back to top ↑</a>
+      <p class="site-footer__text">Vanilla HTML, CSS &amp; ES modules · Readable without JS</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
