@@ -238,6 +238,8 @@ Across all 7 Playwright runs (`360x800`, `768x1024`, `1280x720`, `1366x768`, `19
 
 ## 15. Security & Quality Checklist Status (19 Items)
 
+**Tally:** `11 PASS, 5 N/A, 3 PARTIAL = 19`
+
 | # | Checklist Item | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | 1 | No API keys or secrets; no `.env` committed | **PASS** | Verified working tree and repo; `.gitignore` excludes `.env*`. |
